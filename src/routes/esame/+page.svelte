@@ -100,6 +100,7 @@
 	<div class="cta-row">
 		<a class="cta primary" href="{base}/esame/prova">{pending ? '↩️ Riprendi la prova' : '▶️ Fai una prova'}</a>
 		<a class="cta ghost" href="{base}/esame/pronto">📊 Pronto per l'N4?</a>
+		<a class="cta ghost" href="{base}/sprint">🧠 Sprint esame</a>
 		<a class="cta ghost" href="{base}/esame/ascolto">🎧 Trucchi ascolto</a>
 		<a class="cta ghost" href="{base}/esame/contesto">🎯 Contesto al volo</a>
 		<a class="cta ghost" href="{base}/esame/forme-al-volo">👂 Forme al volo</a>

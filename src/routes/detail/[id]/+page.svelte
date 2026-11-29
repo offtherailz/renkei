@@ -21,6 +21,8 @@
 	import ComposedFormDrill from '$lib/components/ComposedFormDrill.svelte';
 	import UsageDrill from '$lib/components/UsageDrill.svelte';
 	import type { Word, Kanji, Grammar, Counter, SrsProgress } from '$lib/types/models';
+	import { caricaSprint, salvaSprint } from '$lib/db/sprintStore';
+	import { unisci, type SprintKind } from '$lib/core/sprint';
 	import { GRAMMAR_FORMS, FORM_SLUG_BY_STRUTTURA, ATTACHMENT_SCHEMAS, formPath } from '$lib/data/grammarForms';
 	import { KEIGO_VERBS, type KeigoVerb } from '$lib/core/keigo';
 
@@ -38,6 +40,19 @@
 	let word = $state<Word | null>(null);
 	let kanji = $state<Kanji | null>(null);
 	let grammar = $state<Grammar | null>(null);
+
+	// 🧠 Sprint esame: aggiunge questa voce al catalogo dello sprint (/sprint)
+	let sprintKeys = $state<Set<string>>(new Set());
+	$effect(() => {
+		void word; void kanji; void grammar;
+		try { sprintKeys = new Set(caricaSprint(base).items.map((i) => i.key)); } catch { /* niente storage */ }
+	});
+	function aggiungiSprint(kind: SprintKind, raw: string, label: string): void {
+		const d = caricaSprint(base);
+		const r = unisci(d.items, [{ key: `${kind}:${raw}`, kind, raw, label, fonte: 'mano' }], Date.now());
+		salvaSprint(base, { ...d, items: r.catalogo });
+		sprintKeys = new Set(r.catalogo.map((i) => i.key));
+	}
 	let loading = $state(true);
 
 	// Related items
@@ -408,6 +423,7 @@
 				{/if}
 				<button class="tts-btn" onclick={() => speakWordReading(word!)} title="Ascolta">🔊</button>
 				<a class="consolida-btn" href="{base}/consolida/{encodeURIComponent(word.id)}">💪 Consolida</a>
+				<button class="consolida-btn sprint-btn" disabled={sprintKeys.has(`word:${word.id}`)} onclick={() => aggiungiSprint('word', word!.id, word!.scrittura)} title="Aggiungi al catalogo dello Sprint esame">{sprintKeys.has(`word:${word.id}`) ? '🧠 ✓' : '🧠 Sprint'}</button>
 			</div>
 			<div class="badges-row">
 				<JlptBadge level={word.livello_jlpt} />
@@ -679,6 +695,7 @@
 			<div class="detail-hero">
 				<span class="kanji-hero">{kanji.id}</span>
 				<a class="consolida-btn" href="{base}/consolida/{encodeURIComponent(kanji.id)}">💪 Consolida</a>
+				<button class="consolida-btn sprint-btn" disabled={sprintKeys.has(`kanji:${kanji.id}`)} onclick={() => aggiungiSprint('kanji', kanji!.id, kanji!.id)} title="Aggiungi al catalogo dello Sprint esame">{sprintKeys.has(`kanji:${kanji.id}`) ? '🧠 ✓' : '🧠 Sprint'}</button>
 			</div>
 			<div class="badges-row">
 				<JlptBadge level={kanji.livello_jlpt} />
@@ -736,6 +753,7 @@
 				{#if grammar.frasi_esempio?.length}
 					<a class="consolida-btn" href="{base}/consolida/{encodeURIComponent(`grammar:${grammar.id}`)}">💪 Consolida</a>
 				{/if}
+				<button class="consolida-btn sprint-btn" disabled={sprintKeys.has(`grammar:${grammar.id}`)} onclick={() => aggiungiSprint('grammar', grammar!.id, grammar!.struttura)} title="Aggiungi al catalogo dello Sprint esame">{sprintKeys.has(`grammar:${grammar.id}`) ? '🧠 ✓' : '🧠 Sprint'}</button>
 			</div>
 			<div class="badges-row">
 				<JlptBadge level={grammar.livello_jlpt} />
@@ -916,6 +934,8 @@
 		margin-left: auto;
 	}
 
+	.sprint-btn { cursor: pointer; font: inherit; }
+	.sprint-btn:disabled { opacity: 0.6; cursor: default; }
 	.consolida-btn {
 		border: 1px solid var(--brand);
 		border-radius: 8px;

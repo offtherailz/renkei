@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
+	import { caricaSprint } from '$lib/db/sprintStore';
+	import { stato as statoSprint, giorniAllEsame } from '$lib/core/sprint';
 	import { appState } from '$lib/stores.svelte';
 	import { loadObjectiveSummaries, countDueCards, countUnseenActive, loadCompletedObjectives, loadWeakItems, countPersonali, type ObjectiveSummary, type WeakItem } from '$lib/db/queries';
 	import { canIntroduceNewCard, newCardsUsedToday, DEFAULT_NEW_CARDS_PER_DAY } from '$lib/core/dailyNewCards';
@@ -22,6 +24,17 @@
 	let showConfetti = $state(false);
 	let packParty = $state<string[]>([]); // nomi dei pack/lezioni appena completati
 
+	// 🧠 Sprint esame (catalogo in localStorage): conto alla rovescia e voci del turno
+	let sprint = $state<{ giorni: number; totale: number; fissate: number; daFare: number } | null>(null);
+	$effect(() => {
+		try {
+			const d = caricaSprint(base);
+			const st = statoSprint(d.items, Date.now());
+			sprint = { giorni: giorniAllEsame(d.esame, Date.now()), totale: st.totale, fissate: st.fissate, daFare: st.daFareOra };
+		} catch {
+			sprint = null;
+		}
+	});
 	// ── Piano di oggi ──
 	let weakest = $state<WeakItem[]>([]);
 	// 📌 carte messe in studio a mano, non ancora consolidate
@@ -356,6 +369,16 @@
 		{/if}
 	</h2>
 	<div class="plan-list">
+		{#if sprint && !(sprint.giorni < 0)}
+			<a class="plan-row" class:done={sprint.totale > 0 && sprint.daFare === 0} href="{base}/sprint">
+				<span class="plan-icon">🧠</span>
+				<span class="plan-body">
+					<span class="plan-label">Sprint esame{Number.isNaN(sprint.giorni) ? '' : ` · ${sprint.giorni === 0 ? 'oggi!' : `−${sprint.giorni} giorni`}`}</span>
+					<span class="plan-hint">{sprint.totale === 0 ? 'costruisci il catalogo di ciò che non entra' : sprint.daFare > 0 ? `${sprint.daFare} voci da fare in questo turno · fissate ${sprint.fissate}/${sprint.totale}` : `turno fatto · fissate ${sprint.fissate}/${sprint.totale}`}</span>
+				</span>
+				<span class="plan-go">→</span>
+			</a>
+		{/if}
 		<a class="plan-row" class:done={reviewsDone} href="{base}/quiz">
 			<span class="plan-icon">{reviewsDone ? '✅' : dueCount > 0 ? '📋' : '✨'}</span>
 			<span class="plan-body">
@@ -448,6 +471,10 @@
 <section class="section-card quick-links">
 	<h2 class="section-title">🧠 Studia</h2>
 	<div class="quick-grid">
+		<a href="{base}/sprint" class="quick-card">
+			<span class="quick-icon">🧠</span>
+			<span>Sprint esame — fissa ciò che non entra</span>
+		</a>
 		<a href="{base}/punti-deboli" class="quick-card">
 			<span class="quick-icon">💪</span>
 			<span>Punti deboli — ripassa sempre</span>

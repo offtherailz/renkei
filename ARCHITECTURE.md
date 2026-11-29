@@ -1004,3 +1004,21 @@ default Miste, Esame al volo sempre miste. Esame al volo: blocco parole `vociPar
 `GRUPPI_PAROLE` verbi/avverbi+接続詞/aggettivi/nomi/慣用表現; lettura → recall → 1-2 significati →
 frase d'esempio più corta ≤ 40 car. con traduzione → lettura lenta), coda: ascolto 2, forme 6,
 parole 6 a rotazione di gruppo.
+
+## 🧠 Sprint esame (`/sprint`, 2026-11-29)
+
+Catalogo dell'ultima settimana + consolidamento a turni. Logica pura `src/lib/core/sprint.ts`
+(+ test): `SprintItem` {key `${kind}:${raw}` = id SRS, kind word|grammar|kanji|trucco|mondai,
+box 0..3, turnoOk, errori, gancio}; `rispondi`: giusta in un turno nuovo (`turnoDi`: giorno +
+mattina <12 / pomeriggio <18 / sera) → +1, stesso turno → niente, sbagliata → 0 ed errori+1;
+fissata a 3; `chiediGancio` dal 2° errore; `sessione` max 15 da fare nel turno, gradini bassi e
+più sbagliate prima, `mescolaPerTipo`; `giorniAllEsame` / `faseSprint` (≤2 giorni: leggero).
+Salvataggio e fonti in `src/lib/db/sprintStore.ts`: localStorage `renkei_sprint_v1${base}`
+(per ambiente), default esame 2026-12-06; fonti `fonteErrori` (loadWeakItems word/grammar/kanji),
+`fonteEsame` (mondai deboli con pool), `fonteCaldi` (HOT_POINTS con quiz TRUCCHI), `fonteMie`
+(personale, stage < 5), `cerca` (parole/grammatica/kanji). Carte: parola jp→it o it→jp
+(alterna col gradino) + autovalutazione; grammatica struttura → spiegazione+esempio; kanji;
+trucco = quiz a caso del punto caldo; mondai = domanda a caso di `mondaiPool(slug, {extra})`
+(audio per gli ascolti). Le risposte (tranne trucco) vanno in `recordPractice(key)`. Ingressi:
+piano di oggi in home (conto alla rovescia, voci del turno), Studia, /esame, tasto «🧠 Sprint»
+nella scheda (word/kanji/grammar).
