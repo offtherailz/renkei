@@ -7,6 +7,7 @@ import { EXAM_N4_HOT_POINTS } from '$lib/data/esame-n4';
 import { TRUCCHI } from '$lib/data/esame-n4-trucchi';
 import { mondaiPool } from '$lib/data/esame-n4-prova';
 import type { SprintFonte, SprintItem, SprintKind } from '$lib/core/sprint';
+import { kanjiNonN4 } from '$lib/data/kanjiFuoriLivello';
 
 export interface SprintDati {
 	esame: string; // 'YYYY-MM-DD'
@@ -44,7 +45,8 @@ const nuova = (kind: SprintKind, raw: string, label: string, fonte: SprintFonte)
 // ❌ I tuoi errori: parole, grammatica e kanji sbagliati almeno una volta e sotto il 60%.
 export async function fonteErrori(): Promise<Nuova[]> {
 	const weak = await loadWeakItems();
-	return weak.filter((w) => w.kind === 'word' || w.kind === 'grammar' || w.kind === 'kanji').map((w) => nuova(w.kind as SprintKind, w.raw, w.label, 'errori'));
+	// i kanji non N4 (痩, 箸…) non si studiano come kanji: le parole restano, in kana
+	return weak.filter((w) => w.kind === 'word' || w.kind === 'grammar' || (w.kind === 'kanji' && kanjiNonN4(w.raw).length === 0)).map((w) => nuova(w.kind as SprintKind, w.raw, w.label, 'errori'));
 }
 
 // 🎯 Tipi di domanda d'esame dove sbagli (solo quelli con domande da fare qui).

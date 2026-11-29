@@ -9,6 +9,7 @@
 	import { speakExamChoices, speakExamListening, stopExamListening } from '$lib/core/examListening';
 	import { recordPractice } from '$lib/core/practiceMiss';
 	import { examStrip } from '$lib/data/kanjiN4';
+	import { kanjiNonN4 } from '$lib/data/kanjiFuoriLivello';
 	import { TRUCCHI, type TruccoQuiz } from '$lib/data/esame-n4-trucchi';
 	import { mondaiPool, shuffleChoices, type ProvaQuestion, type PoolItem } from '$lib/data/esame-n4-prova';
 	import { generaDaCatalogo } from '$lib/data/esame-n4-genera';
@@ -404,9 +405,11 @@
 
 			{#if c.word}
 				{@const ex = esempio(c.word)}
+				{@const fuori = kanjiNonN4(c.word.scrittura)}
 				{#if c.verso === 'jp-it'}
-					<p class="lbl">Cosa significa? (rispondi a mente, poi guarda)</p>
-					<p class="q-big">{c.word.scrittura} <button class="tts" onclick={() => speakSentenceJapanese(c.word!.lettura)}>🔊</button></p>
+					<p class="lbl">Cosa significa? E come si legge? (rispondi a mente, poi guarda)</p>
+					<!-- kanji non N4: all'esame la parola è in kana, quindi qui pure -->
+					<p class="q-big">{fuori.length ? c.word.lettura : c.word.scrittura} <button class="tts" onclick={() => speakSentenceJapanese(c.word!.lettura)}>🔊</button></p>
 				{:else}
 					<p class="lbl">Come si dice in giapponese? (dillo a voce, poi guarda)</p>
 					<p class="q-it">{(c.word.significato?.it ?? []).slice(0, 3).join(', ')}</p>
@@ -415,6 +418,7 @@
 					<div class="ans">
 						<p class="q-big">{c.word.scrittura} <span class="muted">{c.word.lettura}</span> <button class="tts" onclick={() => speakSentenceJapanese(c.word!.lettura)}>🔊</button></p>
 						<p>{(c.word.significato?.it ?? []).slice(0, 4).join(', ')}</p>
+						{#if fuori.length}<p class="note-lv">ℹ️ {fuori.join(', ')} non {fuori.length > 1 ? 'sono kanji' : 'è un kanji'} N4: all'esame trovi <strong>{c.word.lettura}</strong> in kana.</p>{/if}
 						{#if ex}<p class="ex"><FuriganaText text={ex.testo} force={true} /> <button class="tts" onclick={() => speakSentenceJapanese(ex.testo)}>🔊</button><br /><span class="muted">{ex.traduzione.it}</span></p>{/if}
 						<a class="small" href="{base}/detail/{encodeURIComponent(`word:${c.word.id}`)}">apri la scheda →</a>
 					</div>
@@ -433,6 +437,7 @@
 			{:else if c.kanji}
 				<p class="lbl">Significato e letture?</p>
 				<p class="q-kanji">{c.kanji.id}</p>
+				{#if kanjiNonN4(c.kanji.id).length}<p class="note-lv">ℹ️ Non è un kanji N4: puoi toglierlo dal catalogo.</p>{/if}
 				{#if rivelata}
 					<div class="ans">
 						<p>{c.kanji.significato?.it}</p>
@@ -592,6 +597,7 @@
 	.choice:disabled { cursor: default; }
 	.choice.right { border-color: var(--success); background: var(--ok-bg); }
 	.choice.wrong { border-color: var(--danger); }
+	.note-lv { font-size: 0.85rem; background: var(--info-bg); color: var(--info-ink); border-radius: 8px; padding: 6px 10px; }
 	.gancio-box { font-size: 0.88rem; background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 6px 10px; }
 	.gancio-box summary { cursor: pointer; font-weight: 700; }
 	.gancio-chiedi { display: grid; gap: 8px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px; font-size: 0.88rem; }
