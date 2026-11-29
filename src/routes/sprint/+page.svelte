@@ -5,6 +5,7 @@
 	import FuriganaText from '$lib/components/FuriganaText.svelte';
 	import ExamPrompt from '$lib/components/ExamPrompt.svelte';
 	import { speakSentenceJapanese } from '$lib/core/tts';
+	import { gameSnapshot } from '$lib/core/gameKit';
 	import { speakExamChoices, speakExamListening, stopExamListening } from '$lib/core/examListening';
 	import { recordPractice } from '$lib/core/practiceMiss';
 	import { examStrip } from '$lib/data/kanjiN4';
@@ -125,7 +126,8 @@
 	let carta = $state<Carta | null>(null);
 	let rivelata = $state(false);
 	let scelta = $state<number | null>(null);
-	let mostraGancio = $state(false);
+	let mostraGancio = $state(false); // chiesto dopo il 2° errore
+	let editGancio = $state(false); // aperto a mano col tasto 🪝
 	let gancioTesto = $state('');
 
 	function avvia(extraTurno = false): void {
@@ -140,19 +142,49 @@
 	}
 
 	const ascolto = new Set(['kadai', 'point', 'hatsuwa', 'sokuji']);
-	async function prepara(): Promise<void> {
+	// Le voci con una scheda (parola, grammatica, kanji) tengono il gancio nelle
+	// «📝 Le mie note» della scheda: si scrive in un posto e si vede nell'altro.
+	const conScheda = (k: SprintKind) => k === 'word' || k === 'grammar' || k === 'kanji';
+	async function leggiGancio(it: SprintItem): Promise<string> {
+		if (conScheda(it.kind)) {
+			try {
+				const n = (await db.user_personalization.get(it.key))?.note_personali?.trim();
+				if (n) {
+					// la nota scritta nella scheda vale come gancio anche qui
+					if (items.find((x) => x.key === it.key)?.gancio !== n) {
+						items = items.map((x) => (x.key === it.key ? { ...x, gancio: n } : x));
+						salva();
+					}
+					return n;
+				}
+			} catch {
+				/* niente note */
+			}
+		}
+		return items.find((x) => x.key === it.key)?.gancio ?? '';
+	}
+
+	// ripristino (tornando dalla scheda): stessa carta, stesso stato
+	interface Ripristino { quiz?: TruccoQuiz; domanda?: ProvaQuestion }
+	async function prepara(rip?: Ripristino): Promise<void> {
 		stopExamListening();
 		const it = coda[pos];
-		rivelata = false;
-		scelta = null;
-		mostraGancio = false;
+		if (!rip) {
+			rivelata = false;
+			scelta = null;
+			mostraGancio = false;
+			editGancio = false;
+			giudicata = false;
+		}
 		if (!it) return;
-		gancioTesto = items.find((x) => x.key === it.key)?.gancio ?? '';
+		gancioTesto = await leggiGancio(it);
 		const verso = it.box % 2 === 0 ? 'jp-it' : 'it-jp';
 		const c: Carta = { item: it, verso };
 		if (it.kind === 'word') c.word = (await db.words.get(it.raw)) ?? undefined;
 		else if (it.kind === 'grammar') c.grammar = (await db.grammar.get(it.raw)) ?? undefined;
 		else if (it.kind === 'kanji') c.kanji = (await db.kanji.get(it.raw)) ?? undefined;
+		else if (rip?.quiz) c.quiz = rip.quiz;
+		else if (rip?.domanda) c.domanda = rip.domanda;
 		else if (it.kind === 'trucco') {
 			const qs = TRUCCHI[it.raw]?.quiz ?? [];
 			const q0 = qs[Math.floor(Math.random() * qs.length)];
@@ -166,7 +198,7 @@
 			c.domanda = pool[Math.floor(Math.random() * pool.length)];
 		}
 		carta = c;
-		if (c.domanda && ascolto.has(c.domanda.mondaiSlug)) suonaDomanda();
+		if (!rip && c.domanda && ascolto.has(c.domanda.mondaiSlug)) suonaDomanda();
 	}
 	function suonaDomanda(): void {
 		const d = carta?.domanda;
@@ -201,12 +233,31 @@
 		if (chiediGancio(dopo)) mostraGancio = true;
 		if (avanza && !mostraGancio) avanti();
 	}
-	function salvaGancio(): void {
+	async function salvaGancio(): Promise<void> {
 		if (!carta) return;
 		const k = carta.item.key;
-		items = items.map((x) => (x.key === k ? { ...x, gancio: gancioTesto.trim() || undefined } : x));
+		const testo = gancioTesto.trim();
+		items = items.map((x) => (x.key === k ? { ...x, gancio: testo || undefined } : x));
 		salva();
+		if (conScheda(carta.item.kind)) {
+			try {
+				const existing = await db.user_personalization.get(k);
+				await db.user_personalization.put({ id_item: k, note_personali: testo, id_gruppi_personalizzati: existing?.id_gruppi_personalizzati ?? [], updated_at: Date.now() });
+			} catch {
+				/* resta almeno nello Sprint */
+			}
+		}
 	}
+
+	// Tornando dalla scheda (o da un'altra pagina) si ritrova la stessa carta.
+	export const snapshot = gameSnapshot(
+		() => ({ scena, coda: $state.snapshot(coda), pos, esiti: $state.snapshot(esiti), extraGiro, rivelata, scelta, giudicata, mostraGancio, quiz: $state.snapshot(carta?.quiz), domanda: $state.snapshot(carta?.domanda) }),
+		(v) => {
+			if (v.scena !== 'ripasso' && v.scena !== 'fine') return;
+			({ scena, coda, pos, esiti, extraGiro, rivelata, scelta, giudicata, mostraGancio } = v);
+			if (v.scena === 'ripasso') void prepara({ quiz: v.quiz as TruccoQuiz | undefined, domanda: v.domanda as ProvaQuestion | undefined });
+		}
+	);
 	function avanti(): void {
 		giudicata = false;
 		if (pos < coda.length - 1) {
@@ -352,6 +403,7 @@
 					<div class="ans">
 						<p>{c.kanji.significato?.it}</p>
 						<p class="muted">音 {c.kanji.letture_on.join('・') || '—'} · 訓 {c.kanji.letture_kun.join('・') || '—'}</p>
+						<a class="small" href="{base}/detail/{encodeURIComponent(`kanji:${c.kanji.id}`)}">apri la scheda →</a>
 					</div>
 				{/if}
 			{:else if c.quiz}
@@ -395,8 +447,22 @@
 				<p class="hint">Questa voce non si trova più nei dati. <button class="mini" onclick={() => { togli(c.item.key); avanti(); }}>Toglila</button></p>
 			{/if}
 
-			{#if g && !mostraGancio}
-				<details class="gancio-box"><summary>🪝 Il tuo gancio</summary><p>{g}</p></details>
+			{#if g && !mostraGancio && !editGancio}
+				<details class="gancio-box" open={rivelata}><summary>🪝 Il tuo gancio</summary><p>{g}</p></details>
+			{/if}
+			{#if rivelata && !mostraGancio}
+				{#if editGancio}
+					<div class="gancio-chiedi">
+						<p><strong>🪝 Il tuo gancio</strong> — un’immagine, un motivo, una frase buffa.{conScheda(c.item.kind) ? ' Finisce anche nelle note della scheda.' : ''}</p>
+						<textarea rows="2" bind:value={gancioTesto} placeholder="es. くれる: la freccia arriva verso di ME"></textarea>
+						<div class="row-btn">
+							<button class="proceed" onclick={async () => { await salvaGancio(); editGancio = false; }}>Salva</button>
+							<button class="mini" onclick={() => (editGancio = false)}>Annulla</button>
+						</div>
+					</div>
+				{:else}
+					<button class="mini" onclick={() => (editGancio = true)}>🪝 {g ? 'Modifica il gancio' : 'Aggiungi un gancio'}</button>
+				{/if}
 			{/if}
 
 			{#if (c.word || c.grammar || c.kanji) && !rivelata}
@@ -413,7 +479,7 @@
 					<p><strong>🪝 Questa non entra.</strong> Scrivi un gancio tuo: un’immagine, un motivo, una frase buffa, un collegamento con l’italiano. Te lo rimostro ogni volta.</p>
 					<textarea rows="2" bind:value={gancioTesto} placeholder="es. くれる: la freccia arriva verso di ME"></textarea>
 					<div class="row-btn">
-						<button class="proceed" onclick={() => { salvaGancio(); mostraGancio = false; avanti(); }}>Salva e continua</button>
+						<button class="proceed" onclick={async () => { await salvaGancio(); mostraGancio = false; avanti(); }}>Salva e continua</button>
 						<button class="mini" onclick={() => { mostraGancio = false; avanti(); }}>Dopo</button>
 					</div>
 				</div>

@@ -1022,3 +1022,10 @@ trucco = quiz a caso del punto caldo; mondai = domanda a caso di `mondaiPool(slu
 (audio per gli ascolti). Le risposte (tranne trucco) vanno in `recordPractice(key)`. Ingressi:
 piano di oggi in home (conto alla rovescia, voci del turno), Studia, /esame, tasto «🧠 Sprint»
 nella scheda (word/kanji/grammar).
+
+**Sprint — ganci e ritorno dalla scheda** (2026-11-29): per word/grammar/kanji il gancio è
+`user_personalization.note_personali` (chiave = key Sprint = itemId della scheda): `leggiGancio`
+lo legge (e allinea `item.gancio`, che resta l'indicatore 🪝 e la fonte per trucco/mondai),
+`salvaGancio` scrive in entrambi. Tasto 🪝 sempre disponibile dopo la risposta. `snapshot`
+(gameSnapshot) conserva scena, coda, pos, esiti, rivelata/scelta/giudicata e la domanda pescata
+(quiz/domanda): `prepara(rip)` ricostruisce la stessa carta senza azzerarne lo stato.
