@@ -22,6 +22,7 @@ export interface SprintItem {
 	turnoOk?: string; // ultimo turno in cui è stata giusta (es. '2026-11-29:mattina')
 	errori: number;
 	gancio?: string;
+	gancioChiesto?: boolean; // la casella del gancio è già stata proposta una volta
 	aggiunta: number; // timestamp
 	ultima?: number; // ultimo ripasso (timestamp)
 }
@@ -50,8 +51,9 @@ export function rispondi(i: SprintItem, giusta: boolean, now: number): SprintIte
 	return { ...i, box: Math.min(FISSATA, i.box + 1), turnoOk: t, ultima: now };
 }
 
-// Dal 2° errore si chiede il gancio (se non c'è già).
-export const chiediGancio = (i: SprintItem) => i.errori >= 2 && !i.gancio?.trim();
+// Al 2° errore si propone la casella del gancio, UNA volta sola (se non c'è già):
+// se la si salta non torna; il tasto 🪝 resta sempre a disposizione.
+export const chiediGancio = (i: SprintItem) => i.errori >= 2 && !i.gancio?.trim() && !i.gancioChiesto;
 
 // Aggiunge voci al catalogo senza doppioni (la voce già presente resta com'è).
 export function unisci(catalogo: SprintItem[], nuove: Omit<SprintItem, 'box' | 'errori' | 'aggiunta'>[], now: number): { catalogo: SprintItem[]; aggiunte: number } {

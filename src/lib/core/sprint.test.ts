@@ -43,6 +43,8 @@ describe('consolidamento', () => {
 		i = rispondi(i, false, at('2026-11-29', 9));
 		expect(chiediGancio(i)).toBe(true);
 		expect(chiediGancio({ ...i, gancio: 'くれる = verso di me' })).toBe(false);
+		// proposta una volta e saltata: non torna
+		expect(chiediGancio(rispondi({ ...i, gancioChiesto: true }, false, at('2026-11-29', 9)))).toBe(false);
 		// dopo l'errore si può rifare nello stesso turno
 		expect(daFare(i, at('2026-11-29', 10))).toBe(true);
 	});

@@ -4,7 +4,7 @@
 	import { db } from '$lib/db/schema';
 	import FuriganaText from '$lib/components/FuriganaText.svelte';
 	import ExamPrompt from '$lib/components/ExamPrompt.svelte';
-	import { speakSentenceJapanese } from '$lib/core/tts';
+	import { speakSentenceJapanese, speakSequence } from '$lib/core/tts';
 	import { gameSnapshot } from '$lib/core/gameKit';
 	import { speakExamChoices, speakExamListening, stopExamListening } from '$lib/core/examListening';
 	import { recordPractice } from '$lib/core/practiceMiss';
@@ -209,11 +209,41 @@
 	const esempio = (w?: Word | Grammar) =>
 		(w?.frasi_esempio ?? []).filter((f) => f.testo && f.traduzione?.it).sort((a, b) => a.testo.length - b.testo.length)[0];
 
+	// Alla risposta si SENTE la parola / la frase: l'orecchio rinforza la memoria.
+	const BUCO = /＿+|（\s*）|\(\s*\)/;
+	function parlaRisposta(): void {
+		const c = carta;
+		if (!c) return;
+		const seq: string[] = [];
+		if (c.word) {
+			seq.push(c.word.lettura);
+			const ex = esempio(c.word);
+			if (ex) seq.push(ex.testo);
+		} else if (c.grammar) {
+			const ex = esempio(c.grammar);
+			if (ex) seq.push(ex.testo);
+		} else if (c.kanji) {
+			// le parole d'esempio non ci sono: si leggono le letture
+			const l = [...c.kanji.letture_kun, ...c.kanji.letture_on].map((x) => x.replace(/[.\-]/g, '')).slice(0, 3);
+			if (l.length) seq.push(l.join('、'));
+		} else if (c.quiz && BUCO.test(c.quiz.prompt)) {
+			seq.push(c.quiz.prompt.replace(BUCO, c.quiz.choices[c.quiz.correct] ?? ''));
+		} else if (c.domanda?.fraseCompleta) {
+			seq.push(c.domanda.fraseCompleta.replace(/[【】]/g, ''));
+		}
+		if (seq.length) speakSequence(seq.map((text) => ({ text })));
+	}
+	function mostra(): void {
+		rivelata = true;
+		parlaRisposta();
+	}
+
 	// domande a scelta (punti caldi, esame): si corregge da sola
 	function scegli(i: number): void {
 		if (!carta || scelta !== null) return;
 		scelta = i;
 		rivelata = true;
+		if (!(carta.domanda && ascolto.has(carta.domanda.mondaiSlug))) parlaRisposta();
 		const giusta = carta.quiz ? carta.quiz.correct : carta.domanda?.correct;
 		esito(i === giusta, false);
 	}
@@ -230,7 +260,11 @@
 		esiti = [...esiti, { key: k, ok, prima: prima.box, dopo: dopo.box }];
 		if (carta.item.kind !== 'trucco') void recordPractice(k, ok);
 		giudicata = true;
-		if (chiediGancio(dopo)) mostraGancio = true;
+		if (chiediGancio(dopo)) {
+			mostraGancio = true;
+			items = items.map((x) => (x.key === k ? { ...x, gancioChiesto: true } : x));
+			salva();
+		}
 		if (avanza && !mostraGancio) avanti();
 	}
 	async function salvaGancio(): Promise<void> {
@@ -466,7 +500,7 @@
 			{/if}
 
 			{#if (c.word || c.grammar || c.kanji) && !rivelata}
-				<button class="proceed" onclick={() => (rivelata = true)}>👀 Mostra la risposta</button>
+				<button class="proceed" onclick={mostra}>👀 Mostra la risposta</button>
 			{:else if (c.word || c.grammar || c.kanji) && !giudicata}
 				<div class="row-btn">
 					<button class="good" onclick={() => esito(true)}>✅ Lo sapevo</button>
