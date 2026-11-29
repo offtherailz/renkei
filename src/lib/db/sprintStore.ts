@@ -11,6 +11,7 @@ import type { SprintFonte, SprintItem, SprintKind } from '$lib/core/sprint';
 export interface SprintDati {
 	esame: string; // 'YYYY-MM-DD'
 	items: SprintItem[];
+	giro?: number; // voci per giro (0 = tutte quelle del turno)
 }
 export const ESAME_DEFAULT = '2026-12-06'; // JLPT di dicembre 2026 (prima domenica)
 
@@ -21,12 +22,12 @@ export function caricaSprint(ambiente: string): SprintDati {
 		const raw = localStorage.getItem(chiave(ambiente));
 		if (raw) {
 			const d = JSON.parse(raw) as Partial<SprintDati>;
-			return { esame: d.esame || ESAME_DEFAULT, items: Array.isArray(d.items) ? d.items : [] };
+			return { esame: d.esame || ESAME_DEFAULT, items: Array.isArray(d.items) ? d.items : [], giro: typeof d.giro === 'number' ? d.giro : 15 };
 		}
 	} catch {
 		/* niente storage: si parte vuoti */
 	}
-	return { esame: ESAME_DEFAULT, items: [] };
+	return { esame: ESAME_DEFAULT, items: [], giro: 15 };
 }
 
 export function salvaSprint(ambiente: string, d: SprintDati): void {

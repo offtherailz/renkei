@@ -33,6 +33,8 @@
 	const AMBIENTE = base;
 	let esame = $state('');
 	let items = $state<SprintItem[]>([]);
+	let giro = $state(15); // voci per giro, 0 = tutte quelle del turno
+	const GIRI = [15, 30, 50, 0];
 	let now = $state(Date.now());
 	const clock = setInterval(() => (now = Date.now()), 60_000);
 	onDestroy(() => {
@@ -41,7 +43,7 @@
 	});
 
 	function salva(): void {
-		salvaSprint(AMBIENTE, { esame, items: $state.snapshot(items) as SprintItem[] });
+		salvaSprint(AMBIENTE, { esame, items: $state.snapshot(items) as SprintItem[], giro });
 	}
 
 	// ── Fonti per costruire il catalogo ──
@@ -52,6 +54,7 @@
 		const d = caricaSprint(AMBIENTE);
 		esame = d.esame;
 		items = d.items;
+		giro = d.giro ?? 15;
 		const [errori, esameW, mie] = await Promise.all([fonteErrori(), fonteEsame(), fonteMie()]);
 		fonti = [
 			{ id: 'errori', icon: '❌', titolo: 'I tuoi errori', hint: 'parole, grammatica e kanji che hai sbagliato e sono sotto il 60%', voci: errori },
@@ -127,7 +130,8 @@
 
 	function avvia(extraTurno = false): void {
 		extraGiro = extraTurno;
-		coda = extraTurno ? mescolaPerTipo(items.filter((i) => !fissata(i)).sort(() => Math.random() - 0.5).slice(0, 15)) : sessione(items, Date.now());
+		const n = giro > 0 ? giro : Number.MAX_SAFE_INTEGER;
+		coda = extraTurno ? mescolaPerTipo(items.filter((i) => !fissata(i)).sort(() => Math.random() - 0.5).slice(0, n)) : sessione(items, Date.now(), n);
 		pos = 0;
 		esiti = [];
 		if (coda.length === 0) return;
@@ -236,7 +240,11 @@
 				</div>
 				<p class="hint">Fissate <strong>{st.fissate}</strong> su {st.totale}. Una voce è fissata dopo 3 risposte giuste in 3 turni diversi (mattina, pomeriggio, sera).</p>
 				{#if st.daFareOra > 0}
-					<button class="proceed" onclick={() => avvia()}>▶️ Ripassa ora — turno di {turno}: {Math.min(15, st.daFareOra)} voci{st.daFareOra > 15 ? ` (di ${st.daFareOra})` : ''}</button>
+					<p class="hint">Turno di {turno}: <strong>{st.daFareOra}</strong> voci da fare (~{Math.max(1, Math.round((st.daFareOra * 10) / 60))} min). Le fai a giri:</p>
+					<div class="pills">
+						{#each GIRI as g (g)}<button class:on={giro === g} onclick={() => { giro = g; salva(); }}>{g === 0 ? 'Tutte' : g}</button>{/each}
+					</div>
+					<button class="proceed" onclick={() => avvia()}>▶️ Ripassa ora — {giro === 0 || giro >= st.daFareOra ? `tutte le ${st.daFareOra}` : `${giro} voci (poi continui)`}</button>
 				{:else if st.fissate < st.totale}
 					<p class="done">✅ Fatto per questo turno. Il prossimo turno è {PROSSIMO[turno]}: rivedere le cose a ore di distanza è ciò che le fissa.</p>
 					<button class="mini" onclick={() => avvia(true)}>Un giro in più adesso (non fa salire di gradino)</button>
@@ -428,8 +436,8 @@
 				<p class="hint">Le sbagliate ripartono da zero: rifalle anche subito, ma saliranno solo nel prossimo turno.</p>
 			{/if}
 			<div class="row-btn">
-				<button class="proceed" onclick={() => (scena = 'catalogo')}>← Catalogo</button>
-				{#if stato(items, Date.now()).daFareOra > 0}<button class="mini" onclick={() => avvia()}>Ancora (sbagliate e rimaste)</button>{/if}
+				<button class="mini" onclick={() => (scena = 'catalogo')}>← Catalogo</button>
+				{#if stato(items, Date.now()).daFareOra > 0}<button class="proceed" onclick={() => avvia()}>▶️ Continua: altre {Math.min(giro || Infinity, stato(items, Date.now()).daFareOra)} di {stato(items, Date.now()).daFareOra} rimaste</button>{/if}
 			</div>
 		</article>
 	{/if}
@@ -497,6 +505,9 @@
 	.scores div { display: grid; text-align: center; }
 	.scores .big { font-size: 1.8rem; font-weight: 800; }
 	.scores small { color: var(--muted); font-size: 0.78rem; }
+	.pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+	.pills button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 0.88rem; cursor: pointer; }
+	.pills button.on { border-color: var(--brand); background: var(--brand); color: #fff; }
 	.mini { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 0.82rem; cursor: pointer; justify-self: center; }
 	.proceed { justify-self: center; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
 </style>
