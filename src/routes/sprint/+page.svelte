@@ -293,6 +293,15 @@
 			if (v.scena === 'ripasso') void prepara({ quiz: v.quiz as TruccoQuiz | undefined, domanda: v.domanda as ProvaQuestion | undefined });
 		}
 	);
+	// ✕ Togli durante il ripasso: fuori dal catalogo, e si passa alla prossima
+	let tolta = $state('');
+	function togliCorrente(): void {
+		if (!carta) return;
+		tolta = carta.item.label;
+		setTimeout(() => (tolta = ''), 2500);
+		togli(carta.item.key);
+		avanti();
+	}
 	function avanti(): void {
 		giudicata = false;
 		if (pos < coda.length - 1) {
@@ -398,9 +407,11 @@
 		{@const c = carta}
 		{@const g = gancioDi(c.item.key)}
 		<article class="scene">
+			{#if tolta}<p class="toast">✕ «{tolta}» tolta dallo Sprint</p>{/if}
 			<div class="head">
 				<span class="chip">{pos + 1}/{coda.length}{extraGiro ? ' · giro extra' : ''}</span>
 				<span class="dots">{puntini(items.find((x) => x.key === c.item.key)?.box ?? 0)}</span>
+				<button class="togli" title="Togli dallo Sprint: la sai già o non serve" onclick={togliCorrente}>✕ Togli</button>
 			</div>
 
 			{#if c.word}
@@ -581,6 +592,7 @@
 	.row .lab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.dots { letter-spacing: 1px; color: var(--success); font-size: 0.8rem; white-space: nowrap; }
 	.x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+	.togli { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer; }
 	.chip { font-size: 0.78rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 	.q-big { font-size: 1.6rem; font-weight: 700; text-align: center; }
 	.q-kanji { font-size: 3.4rem; text-align: center; }
