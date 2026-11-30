@@ -578,10 +578,10 @@
 </div>
 
 <style>
-	.sp { display: grid; gap: 14px; }
+	.sp { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 	.back { font-size: 0.85rem; color: var(--brand); text-decoration: none; font-weight: 600; }
 	.page-title { margin: 0; font-size: 1.3rem; }
-	.scene { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(14, 29, 51, 0.07); display: grid; gap: 10px; }
+	.scene { min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(14, 29, 51, 0.07); display: grid; gap: 10px; }
 	.scene p { margin: 0; }
 	h2 { margin: 0; font-size: 1.05rem; }
 	.lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
@@ -607,7 +607,7 @@
 	.head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 	.row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; background: var(--surface-2); }
 	.row.ok { opacity: 0.6; }
-	.row .lab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.row .lab { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 	.dots { letter-spacing: 1px; color: var(--success); font-size: 0.8rem; white-space: nowrap; }
 	.x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
 	.loop { justify-self: center; font-size: 0.88rem; color: var(--brand); text-decoration: none; font-weight: 600; }

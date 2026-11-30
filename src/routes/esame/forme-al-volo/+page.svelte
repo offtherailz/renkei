@@ -223,12 +223,12 @@
 </div>
 
 <style>
-	.fv { display: grid; gap: 14px; }
+	.fv { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 	.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 	.back { font-size: 0.85rem; color: var(--brand); text-decoration: none; font-weight: 600; }
 	.chip { font-size: 0.78rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 	.page-title { margin: 0; font-size: 1.3rem; }
-	.scene { background: var(--surface); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(14, 29, 51, 0.07); display: grid; gap: 12px; }
+	.scene { min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--surface); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(14, 29, 51, 0.07); display: grid; gap: 12px; }
 	.scene p { margin: 0; }
 	.who { font-weight: 700; }
 	.lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
