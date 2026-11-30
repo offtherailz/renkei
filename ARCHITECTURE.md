@@ -1029,3 +1029,10 @@ lo legge (e allinea `item.gancio`, che resta l'indicatore 🪝 e la fonte per tr
 `salvaGancio` scrive in entrambi. Tasto 🪝 sempre disponibile dopo la risposta. `snapshot`
 (gameSnapshot) conserva scena, coda, pos, esiti, rivelata/scelta/giudicata e la domanda pescata
 (quiz/domanda): `prepara(rip)` ricostruisce la stessa carta senza azzerarne lo stato.
+
+**Sprint in Solo ascolto** (2026-11-30): contenuto `sprint` di `/mani-libere/ascolto` (anche via
+`?c=sprint`, link dalla pagina Sprint): `vociSprint` (listenAlVolo.ts) sulle voci non fissate di
+`caricaSprint(base)` (tutte se sono tutte fissate): word → lettura, recall, significato, esempio,
+gancio (se italiano), lettura lenta; grammar → struttura, recall, prima frase della spiegazione,
+esempio; trucco → i suoi esempi; mondai kadai/point → `voceAscolto`; kanji esclusi. Loop con
+`buildQueue` (finite le voci riparte). Non tocca i gradini.

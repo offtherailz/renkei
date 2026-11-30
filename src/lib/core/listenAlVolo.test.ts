@@ -90,3 +90,30 @@ describe('parole', async () => {
 		expect(intro.slice(0, 6)).toEqual(["Ascolto d'esame.", 'Forme al volo.', 'Parole: verbi.', "Ascolto d'esame.", 'Forme al volo.', 'Parole: avverbi e connettivi.']);
 	});
 });
+
+describe('sprint in ascolto', async () => {
+	const { vociSprint } = await import('./listenAlVolo');
+	const { readFileSync } = await import('node:fs');
+	const seed = JSON.parse(readFileSync('static/seed-n5n4.json', 'utf8'));
+	const w = seed.words.find((x: { scrittura: string }) => x.scrittura === '食べる');
+	const g = seed.grammar.find((x: { frasi_esempio?: unknown[] }) => (x.frasi_esempio?.length ?? 0) > 0);
+	const base = { box: 0, errori: 0, aggiunta: 0, fonte: 'mano' as const };
+	it('parole, grammatica, punti caldi e domande; i kanji no', () => {
+		const items = [
+			{ ...base, key: `word:${w.id}`, kind: 'word' as const, raw: w.id, label: '食べる', gancio: 'mangio la pasta' },
+			{ ...base, key: `grammar:${g.id}`, kind: 'grammar' as const, raw: g.id, label: g.struttura },
+			{ ...base, key: 'trucco:juju', kind: 'trucco' as const, raw: 'juju', label: 'juju' },
+			{ ...base, key: 'kanji:日', kind: 'kanji' as const, raw: '日', label: '日' },
+			{ ...base, key: 'mondai:kadai', kind: 'mondai' as const, raw: 'kadai', label: 'kadai' }
+		];
+		const voci = vociSprint(items, { parole: new Map([[w.id, w]]), grammatica: new Map([[g.id, g]]), domande: new Map([['kadai', mondaiPool('kadai', { shuffle: false })]]) }, 'media');
+		const keys = voci.map((v) => v.key);
+		expect(keys).toContain(`sprint:word:${w.id}`);
+		expect(keys.some((k) => k.startsWith('sprint:trucco:juju'))).toBe(true);
+		expect(keys).toContain('sprint:mondai:kadai');
+		expect(keys.some((k) => k.includes('kanji'))).toBe(false);
+		const parola = voci.find((v) => v.key === `sprint:word:${w.id}`)!;
+		expect(parola.steps!.some((s) => s.t === 'it' && s.text.includes('mangio la pasta'))).toBe(true);
+		for (const v of voci) for (const s of v.steps!) if (s.t === 'it') expect(/[ぁ-んァ-ヶ一-龯]/.test(s.text), s.text).toBe(false);
+	});
+});

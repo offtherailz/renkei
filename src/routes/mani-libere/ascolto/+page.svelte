@@ -9,7 +9,9 @@
 	import { GRAMMAR_CURATED_ITEMS } from '$lib/data/propedeutiche';
 	import { LISTENING_DIALOGUES } from '$lib/core/listeningDialogues';
 	import { buildExamMix, buildMixQueue } from '$lib/core/listenExam';
-	import { buildAlVolo, buildAlVoloQueue } from '$lib/core/listenAlVolo';
+	import { buildAlVolo, buildAlVoloQueue, vociSprint } from '$lib/core/listenAlVolo';
+	import { caricaSprint } from '$lib/db/sprintStore';
+	import { fissata } from '$lib/core/sprint';
 	import { verbiDaParole } from '$lib/core/formeVeloci';
 	import { mondaiPool } from '$lib/data/esame-n4-prova';
 	import { generaDaCatalogo } from '$lib/data/esame-n4-genera';
@@ -25,7 +27,7 @@
 	const SEEN_MAX_CHARS = 1_000_000;
 
 	type Scene = 'intro' | 'play' | 'done';
-	type Content = 'volo' | 'tutto' | 'frasi' | 'parole';
+	type Content = 'sprint' | 'volo' | 'tutto' | 'frasi' | 'parole';
 	let scene = $state<Scene>('intro');
 	let content = $state<Content>('tutto');
 	let direction = $state<ListenDirection>('jp-it');
@@ -91,6 +93,9 @@
 		} catch {
 			/* opzioni di default */
 		}
+		// ?c=sprint (link dalla pagina Sprint): parte già su quel contenuto
+		const c = new URLSearchParams(location.search).get('c');
+		if (c === 'sprint' || c === 'volo' || c === 'tutto') content = c;
 	});
 	function saveSettings(): void {
 		try {
@@ -275,8 +280,13 @@
 		loading = true;
 		saveSettings();
 		const [words, grammar] = await Promise.all([db.words.toArray(), db.grammar.toArray()]);
-		const extra = content === 'volo' ? await generaDaCatalogo().catch(() => ({})) : {};
-		items =
+		const extra = content === 'volo' || content === 'sprint' ? await generaDaCatalogo().catch(() => ({})) : {};
+		if (content === 'sprint') {
+			const cat = caricaSprint(base).items;
+			const daFare = cat.filter((i) => !fissata(i));
+			const domande = new Map(['kadai', 'point'].map((sl) => [sl, mondaiPool(sl, { extra })]));
+			items = vociSprint(daFare.length ? daFare : cat, { parole: new Map(words.map((w) => [w.id, w])), grammatica: new Map(grammar.map((g) => [g.id, g])), domande }, pause);
+		} else items =
 			content === 'volo'
 				? buildAlVolo([...mondaiPool('kadai', { extra }), ...mondaiPool('point', { extra })], verbiDaParole(words), pause, Math.random, words)
 				: content === 'tutto'
@@ -385,6 +395,7 @@
 				{#if canSpeak}
 					<p class="lab">Cosa ripassare</p>
 					<div class="seg" role="group" aria-label="Cosa ripassare">
+						<button class="opt wide" class:on={content === 'sprint'} onclick={() => (content = 'sprint')}>🧠 Sprint</button>
 						<button class="opt wide" class:on={content === 'volo'} onclick={() => (content = 'volo')}>🚗 Esame al volo</button>
 						<button class="opt wide" class:on={content === 'tutto'} onclick={() => (content = 'tutto')}>🎯 Tutto per l'esame</button>
 						<button class="opt" class:on={content === 'frasi'} onclick={() => (content = 'frasi')}>💬 Frasi</button>
@@ -396,7 +407,9 @@
 							<button class="opt" class:on={livelli.includes(l)} aria-pressed={livelli.includes(l)} onclick={() => toggleLivello(l)}>{l}</button>
 						{/each}
 					</div>
-					{#if content === 'volo'}
+					{#if content === 'sprint'}
+						<p class="hint small">Le voci del tuo catalogo dello Sprint non ancora fissate, in loop: parole (con frase d'esempio e il tuo gancio), grammatica, esempi dei punti caldi e domande d'ascolto d'esame. I kanji no: vanno visti. Ascoltare non fa salire i gradini: per quelli serve il ripasso nella pagina Sprint.</p>
+					{:else if content === 'volo'}
 						<p class="hint small">Come «Contesto al volo» e «Forme al volo», solo a voce. Ascolto d'esame: senti l'apertura, pensi a cosa ti chiedono, la voce te lo dice, poi le opzioni numerate, il dialogo, la pausa, la risposta col perché e la traduzione. Forme al volo: una forma parlata (contratta come 食べちゃった o estesa come 食べてしまいました), la pausa, il verbo e cosa vuol dire, e la scomposizione. Parole: verbi, avverbi, aggettivi, nomi ed espressioni N5/N4 a rotazione, con la frase d'esempio. A blocchi: 2 dialoghi, 6 forme, 6 parole.</p>
 					{:else if content === 'tutto'}
 						<p class="hint small">Prove di ascolto, forme, grammatica, parole, frasi, esempi e letture, a blocchi annunciati dalla voce. Le prove d'esame sono sempre N4; i livelli valgono per il resto.</p>

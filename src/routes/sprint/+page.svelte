@@ -340,9 +340,11 @@
 						{#each GIRI as g (g)}<button class:on={giro === g} onclick={() => { giro = g; salva(); }}>{g === 0 ? 'Tutte' : g}</button>{/each}
 					</div>
 					<button class="proceed" onclick={() => avvia()}>▶️ Ripassa ora — {giro === 0 || giro >= st.daFareOra ? `tutte le ${st.daFareOra}` : `${giro} voci (poi continui)`}</button>
+					<a class="loop" href="{base}/mani-libere/ascolto?c=sprint">🎧 Ascoltale in loop, senza mani</a>
 				{:else if st.fissate < st.totale}
 					<p class="done">✅ Fatto per questo turno. Il prossimo turno è {PROSSIMO[turno]}: rivedere le cose a ore di distanza è ciò che le fissa.</p>
 					<button class="mini" onclick={() => avvia(true)}>Un giro in più adesso (non fa salire di gradino)</button>
+					<a class="loop" href="{base}/mani-libere/ascolto?c=sprint">🎧 Ascoltale in loop, senza mani</a>
 				{:else}
 					<p class="done">🎉 Tutto il catalogo è fissato! Aggiungi altro qui sotto, o ripassa i ganci.</p>
 				{/if}
@@ -592,6 +594,7 @@
 	.row .lab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.dots { letter-spacing: 1px; color: var(--success); font-size: 0.8rem; white-space: nowrap; }
 	.x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+	.loop { justify-self: center; font-size: 0.88rem; color: var(--brand); text-decoration: none; font-weight: 600; }
 	.togli { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer; }
 	.chip { font-size: 0.78rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 	.q-big { font-size: 1.6rem; font-weight: 700; text-align: center; }

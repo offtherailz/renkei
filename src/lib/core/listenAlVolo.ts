@@ -10,6 +10,9 @@ import { stripFuriganaNotation } from './furigana';
 import { costruisciRound, adattoAlContesto, type TipoDomanda } from './contestoAscolto';
 import { costruisciSessioneFV, FORMA_A_VOCE, type VerboFV } from './formeVeloci';
 import { spokenIt, buildQueue, type ListenItem, type ListenPause, type ListenStep } from './listenOnly';
+import type { SprintItem } from './sprint';
+import { TRUCCHI } from '../data/esame-n4-trucchi';
+import { kanjiNonN4 } from '../data/kanjiFuoriLivello';
 
 export interface DomandaAscolto {
 	prompt: string;
@@ -195,6 +198,91 @@ export function buildAlVoloQueue(items: ListenItem[], seen: ReadonlySet<string>,
 				break;
 			}
 		}
+	}
+	return out;
+}
+
+// ── 🧠 Sprint in ascolto: le voci del catalogo dello Sprint, in loop ────────
+// (solo ascolto: non fa salire i gradini, non c'è una risposta da verificare)
+
+export interface FontiSprint {
+	parole: Map<string, ParolaAscolto>;
+	grammatica: Map<string, { struttura: string; spiegazione?: { it?: string }; frasi_esempio?: { testo: string; traduzione?: { it?: string } }[] }>;
+	domande: Map<string, DomandaAscolto[]>; // per slug d'esame
+}
+
+const esempioCorto = (fs?: { testo: string; traduzione?: { it?: string } }[]) =>
+	(fs ?? [])
+		.map((f) => ({ ja: plain(f.testo), it: spokenIt(f.traduzione?.it ?? '') }))
+		.filter((f) => f.ja.length > 0 && f.ja.length <= 50 && f.it.length >= 3 && !JA.test(f.it))
+		.sort((a, b) => a.ja.length - b.ja.length)[0];
+
+// La prima frase della spiegazione, se è italiana e non troppo lunga.
+function primaFrase(s?: string): string {
+	const t = spokenIt((s ?? '').split(/(?<=[.!?])\s/)[0] ?? '');
+	return t.length >= 6 && t.length <= 160 && !JA.test(t) ? t : '';
+}
+
+export function vociSprint(items: SprintItem[], f: FontiSprint, pause: ListenPause, rng: () => number = Math.random): ListenItem[] {
+	const out: ListenItem[] = [];
+	const recall = { t: 'recall', ms: RECALL[pause] - 1000 } as const;
+	for (const it of items) {
+		const gancio = it.gancio?.trim() && !JA.test(it.gancio) ? [{ t: 'it', text: `Il tuo gancio: ${it.gancio.trim()}` } as ListenStep] : [];
+		if (it.kind === 'word') {
+			const w = f.parole.get(it.raw);
+			if (!w) continue;
+			const sign = (w.significato?.it ?? []).slice(0, 2).map((x) => spokenIt(x)).filter(Boolean).join(', ');
+			if (!sign || JA.test(sign)) continue;
+			const es = esempioCorto(w.frasi_esempio);
+			out.push({
+				key: `sprint:${it.key}`,
+				cat: 'sprint',
+				jp: w.lettura,
+				it: sign,
+				scritto: `${kanjiNonN4(w.scrittura).length ? w.lettura : w.scrittura} — ${sign}`,
+				steps: [
+					{ t: 'ja', text: w.lettura },
+					recall,
+					{ t: 'it', text: sign },
+					...(es ? [{ t: 'ja', text: es.ja } as ListenStep, { t: 'it', text: es.it } as ListenStep] : []),
+					...gancio,
+					{ t: 'ja', text: w.lettura, rate: 0.8 }
+				]
+			});
+		} else if (it.kind === 'grammar') {
+			const g = f.grammatica.get(it.raw);
+			if (!g) continue;
+			const sp = primaFrase(g.spiegazione?.it);
+			const es = esempioCorto(g.frasi_esempio);
+			if (!sp && !es) continue;
+			out.push({
+				key: `sprint:${it.key}`,
+				cat: 'sprint',
+				jp: plain(g.struttura),
+				it: sp || es!.it,
+				scritto: `${plain(g.struttura)} — ${sp || es!.it}`,
+				steps: [
+					{ t: 'ja', text: plain(g.struttura).replace(/[〜～]/g, '') },
+					recall,
+					...(sp ? [{ t: 'it', text: sp } as ListenStep] : []),
+					...(es ? [{ t: 'ja', text: es.ja } as ListenStep, { t: 'it', text: es.it } as ListenStep, { t: 'ja', text: es.ja, rate: 0.8 } as ListenStep] : []),
+					...gancio
+				]
+			});
+		} else if (it.kind === 'trucco') {
+			for (const [n, e] of (TRUCCHI[it.raw]?.esempi ?? []).entries()) {
+				const ja = plain(e.jp);
+				const itx = spokenIt(e.it);
+				if (!ja || !itx || JA.test(itx)) continue;
+				out.push({ key: `sprint:${it.key}:${n}`, cat: 'sprint', jp: ja, it: itx, scritto: `${ja} — ${itx}`, steps: [{ t: 'ja', text: ja }, recall, { t: 'it', text: itx }, { t: 'ja', text: ja, rate: 0.8 }, ...gancio] });
+			}
+		} else if (it.kind === 'mondai') {
+			const qs = f.domande.get(it.raw) ?? [];
+			const q = qs[Math.floor(rng() * qs.length)];
+			const v = q ? voceAscolto(q, pause) : null;
+			if (v) out.push({ ...v, key: `sprint:${it.key}`, cat: 'sprint' });
+		}
+		// kanji: si studiano guardandoli, non a orecchio
 	}
 	return out;
 }
