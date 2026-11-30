@@ -44,9 +44,24 @@
 		stopExamListening();
 	});
 
+	// le voci tolte si ricordano (con la data) per la sincronizzazione; si rileggono
+	// quelle già salvate così non si perdono quelle tolte da un'altra pagina
+	let toltiQui: Record<string, number> = {};
 	function salva(): void {
-		salvaSprint(AMBIENTE, { esame, items: $state.snapshot(items) as SprintItem[], giro });
+		const tolti = { ...caricaSprint(AMBIENTE).tolti, ...toltiQui };
+		salvaSprint(AMBIENTE, { esame, items: $state.snapshot(items) as SprintItem[], giro, tolti });
 	}
+	// dopo una sincronizzazione in background, nel catalogo si ricarica
+	function ricarica(): void {
+		if (scena !== 'catalogo') return;
+		const d = caricaSprint(AMBIENTE);
+		esame = d.esame;
+		items = d.items;
+	}
+	onMount(() => {
+		window.addEventListener('renkei-sync', ricarica);
+		return () => window.removeEventListener('renkei-sync', ricarica);
+	});
 
 	// ── Fonti per costruire il catalogo ──
 	let fonti = $state<{ id: string; icon: string; titolo: string; hint: string; voci: Nuova[] }[]>([]);
@@ -80,6 +95,7 @@
 	}
 	function togli(key: string): void {
 		items = items.filter((i) => i.key !== key);
+		toltiQui[key] = Date.now();
 		salva();
 	}
 

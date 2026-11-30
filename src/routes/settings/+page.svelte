@@ -12,6 +12,48 @@
 	import { advanceDays, devToolsEnabled } from '$lib/db/devTools';
 	import { listBugReports, addBugReport, removeBugReport, exportBugReports, type BugReport } from '$lib/core/bugReports';
 	import { impostaTema, leggiTema, type Tema } from '$lib/core/tema';
+	import { sincronizza, tokenSync, impostaToken, ultimoSync, ErroreSync } from '$lib/db/sync';
+
+	// ☁️ Sincronizzazione tra dispositivi (Gist segreto dell'utente)
+	let syncToken = $state('');
+	let syncCollegato = $state(false);
+	let syncStato = $state<'idle' | 'corso' | 'ok' | 'errore'>('idle');
+	let syncMsg = $state('');
+	let syncUltimo = $state(0);
+	$effect(() => {
+		syncCollegato = !!tokenSync();
+		syncUltimo = ultimoSync();
+	});
+	async function syncOra(): Promise<void> {
+		syncStato = 'corso';
+		syncMsg = '';
+		try {
+			const r = await sincronizza();
+			syncStato = 'ok';
+			syncMsg = r.cambiati > 0 ? `Sincronizzato: ${r.cambiati} voci aggiornate su questo dispositivo.` : 'Sincronizzato: già tutto allineato.';
+			syncUltimo = ultimoSync();
+		} catch (e) {
+			syncStato = 'errore';
+			syncMsg = e instanceof ErroreSync ? e.message : 'Non riesco a raggiungere GitHub: controlla la connessione e riprova.';
+		}
+	}
+	async function syncCollega(): Promise<void> {
+		if (!syncToken.trim()) return;
+		impostaToken(syncToken.trim());
+		syncToken = '';
+		syncCollegato = true;
+		await syncOra();
+		if (syncStato === 'errore') {
+			impostaToken('');
+			syncCollegato = false;
+		}
+	}
+	function syncScollega(): void {
+		impostaToken('');
+		syncCollegato = false;
+		syncStato = 'idle';
+		syncMsg = 'Scollegato. I dati restano su questo dispositivo e nel tuo Gist.';
+	}
 
 	let saving = $state(false);
 	let tema = $state<Tema>('sistema');
@@ -291,6 +333,25 @@
 </section>
 
 <section class="section-card">
+	<p class="card-title">☁️ Sincronizza tra dispositivi</p>
+	{#if syncCollegato}
+		<p class="hint-text">Collegato. Progressi, note e ganci, Sprint, cinture e storico delle prove si uniscono in un tuo Gist segreto su GitHub, all'apertura dell'app e quando ci torni (al massimo ogni 2 minuti).{syncUltimo ? ` Ultima: ${new Date(syncUltimo).toLocaleString('it-IT')}.` : ''}</p>
+		<div class="data-actions">
+			<button class="btn-outline" disabled={syncStato === 'corso'} onclick={syncOra}>{syncStato === 'corso' ? '☁️ Sincronizzo…' : '☁️ Sincronizza ora'}</button>
+			<button class="btn-outline" onclick={syncScollega}>Scollega questo dispositivo</button>
+		</div>
+	{:else}
+		<p class="hint-text">Per avere gli stessi dati sul telefono e sul computer. Serve un <strong>token GitHub</strong> con il solo permesso «gist»: <a href="https://github.com/settings/tokens/new?scopes=gist&description=Renkei%20sync" target="_blank" rel="noopener">crealo qui</a> (scadenza a piacere, spunta solo «gist»), copialo e incollalo qui sotto. Fallo su ogni dispositivo, con lo stesso account GitHub. Il token resta solo su questo dispositivo.</p>
+		<div class="data-actions">
+			<input class="sync-input" type="password" autocomplete="off" placeholder="ghp_…" bind:value={syncToken} />
+			<button class="btn-outline" disabled={!syncToken.trim() || syncStato === 'corso'} onclick={syncCollega}>{syncStato === 'corso' ? 'Collego…' : '🔗 Collega e sincronizza'}</button>
+		</div>
+	{/if}
+	{#if syncMsg}<p class="hint-text" class:sync-err={syncStato === 'errore'}>{syncMsg}</p>{/if}
+	<p class="hint-text">Non si sincronizzano il catalogo e i corsi importati (si caricano su ogni dispositivo). «Azzera progressi» su un dispositivo non cancella quelli già sincronizzati.</p>
+</section>
+
+<section class="section-card">
 	<p class="card-title">Dati</p>
 
 	<div class="data-actions">
@@ -500,4 +561,6 @@
 	.hint-text { font-size: 0.73rem; color: var(--muted); margin: 0; }
 	.info-text { font-size: 0.9rem; font-weight: 600; margin: 0; }
 	.stale { color: var(--danger); }
+	.sync-input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+	.sync-err { color: var(--danger); }
 </style>

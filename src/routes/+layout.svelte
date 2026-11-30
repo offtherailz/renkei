@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { syncAutomatica } from '$lib/db/sync';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
@@ -121,6 +122,18 @@
 			if (profile) appState.userProfile = profile;
 
 			appState.initialized = true;
+			// ☁️ sincronizzazione tra dispositivi (se collegata): all'apertura e al ritorno
+			syncAutomatica();
+			document.addEventListener('visibilitychange', () => {
+				if (document.visibilityState === 'visible') syncAutomatica();
+			});
+			// dopo una sincronizzazione, ricarica impostazioni/obiettivi/profilo in memoria
+			window.addEventListener('renkei-sync', async () => {
+				const [s2, g2, p2] = await Promise.all([db.app_settings.get('default'), db.study_goals.get('default'), db.user_profile.get('default')]);
+				if (s2) appState.settings = s2;
+				if (g2) appState.studyGoal = g2;
+				if (p2) appState.userProfile = p2;
+			});
 		} catch (e) {
 			console.error('Errore inizializzazione:', e);
 		}

@@ -1036,3 +1036,22 @@ lo legge (e allinea `item.gancio`, che resta l'indicatore 🪝 e la fonte per tr
 gancio (se italiano), lettura lenta; grammar → struttura, recall, prima frase della spiegazione,
 esempio; trucco → i suoi esempi; mondai kadai/point → `voceAscolto`; kanji esclusi. Loop con
 `buildQueue` (finite le voci riparte). Non tocca i gradini.
+
+## ☁️ Sincronizzazione tra dispositivi (2026-11-30)
+
+Niente backend: un **Gist segreto** dell'utente, col SUO token (solo scope `gist`, salvato in
+localStorage `renkei_sync_token`, mai nel repo). Logica pura in `src/lib/core/sync.ts` (+ test):
+`Istantanea` {db: righe delle `TABELLE_SYNC` (dati utente: srs_progress, user_personalization,
+user_profile, study_goals/tasks/objectives, app_settings, user_corrections, study_sessions), ls:
+cinture, record, Sprint per ambiente, storico prove}; `unisci`: per id vince `updated_at` più
+recente; profilo: contatori al massimo e badge in unione; sessioni per `endedAt`; cinture/record
+max; Sprint: unione + lapidi `tolti` (key → data; vale se più recente dell'ultima modifica);
+alla PRIMA sincronizzazione di un dispositivo `TABELLE_CONFIG` prende la copia remota (i default
+appena creati avrebbero una data più nuova). Archivio e I/O in `src/lib/db/sync.ts`:
+`leggiLocale`/`scriviLocale` (bulkPut + localStorage), `archivioGist` (trova il gist per
+descrizione, file `renkei-sync.json`, raw_url se troncato), `sincronizza` (un'esecuzione alla
+volta, evento `renkei-sync`), `syncAutomatica` (layout: all'avvio e a `visibilitychange`, max ogni
+2 min). Per Firebase/Cloudflare basta un altro `Archivio`. Fix collegato: `ensureDefaultObjectives`
+non rinnova più `updated_at` degli obiettivi invariati (confronto stabile senza date), altrimenti
+l'ultimo dispositivo aperto vinceva anche sulle attivazioni fatte altrove. La lettura locale
+attende le scritture d'avvio (seed): pochi secondi dopo l'apertura.

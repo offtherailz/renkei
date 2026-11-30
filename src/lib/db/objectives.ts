@@ -212,11 +212,18 @@ export async function ensureDefaultObjectives(): Promise<void> {
 	);
 
 	const previousById = new Map(rows.map((row) => [row.id, row]));
+	// La data di modifica cambia SOLO se l'obiettivo cambia davvero (nuove voci nel
+	// catalogo, nome…): riscriverla a ogni avvio farebbe vincere, nella
+	// sincronizzazione tra dispositivi, l'ultimo che ha aperto l'app anche sulle
+	// scelte (attiva/pausa) fatte sull'altro.
+	const stabile = (v: unknown): unknown =>
+		Array.isArray(v) ? v.map(stabile) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().filter((k) => (v as Record<string, unknown>)[k] !== undefined).map((k) => [k, stabile((v as Record<string, unknown>)[k])])) : v;
+	const senzaDate = (o: StudyObjective) => JSON.stringify(stabile({ ...o, created_at: 0, updated_at: 0 }));
 	const syncedDefaults = defaults.map((objective) => {
 		const previous = previousById.get(objective.id);
-		return previous
-			? { ...objective, study_enabled: previous.study_enabled, created_at: previous.created_at, updated_at: now }
-			: objective;
+		if (!previous) return objective;
+		const next = { ...objective, study_enabled: previous.study_enabled, created_at: previous.created_at, updated_at: previous.updated_at };
+		return senzaDate(next) === senzaDate(previous) ? previous : { ...next, updated_at: now };
 	});
 
 	const staleSystemIds = rows
