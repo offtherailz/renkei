@@ -302,7 +302,8 @@ export const EXAM_N4_HOT_POINTS: HotPoint[] = [
 	{ id: 'youtai', label: '〜そう / よう / らしい / みたい (apparenza e supposizione)', mondai: ['bunpo1', 'bunmyaku'] },
 	{ id: 'setsuzoku', label: '接続詞・副詞 (connettivi e avverbi)', mondai: ['bunsho-bunpo', 'bunmyaku', 'dokkai-chu'] },
 	{ id: 'joshi', label: '助詞 (particelle: に/で/へ/を/が…)', mondai: ['bunpo1', 'kumitate'] },
-	{ id: 'fukushi-goi', label: 'Lessico e collocazioni (avverbi, verbi composti)', mondai: ['bunmyaku', 'yoho', 'iikae'] }
+	{ id: 'fukushi-goi', label: 'Lessico e collocazioni (avverbi, verbi composti)', mondai: ['bunmyaku', 'yoho', 'iikae'] },
+	{ id: 'gimon', label: '疑問詞 (interrogativi: どう / どうやって / どういう / どんな / どの / どのぐらい)', mondai: ['bunpo1', 'sokuji'] }
 ];
 
 // --- Giochi/attività esistenti utili per tipo di domanda --------------------

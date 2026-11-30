@@ -227,7 +227,7 @@
 		(w?.frasi_esempio ?? []).filter((f) => f.testo && f.traduzione?.it).sort((a, b) => a.testo.length - b.testo.length)[0];
 
 	// Alla risposta si SENTE la parola / la frase: l'orecchio rinforza la memoria.
-	const BUCO = /＿+|（\s*）|\(\s*\)/;
+	const BUCO = /（\s*＿*\s*）|\(\s*＿*\s*\)|＿+/;
 	function parlaRisposta(): void {
 		const c = carta;
 		if (!c) return;

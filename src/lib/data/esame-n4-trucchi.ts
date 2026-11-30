@@ -818,6 +818,32 @@ export const TRUCCHI: Record<string, Trucco> = {
 			{ label: 'Parafrasi (言い換え)', href: 'iikae' }
 		],
 		drill: { label: '⚖️ Comparazioni', href: 'comparazioni' }
+	},
+	gimon: {
+		id: 'gimon',
+		spiegazione:
+			'Gli interrogativi con ど〜 si confondono perché in italiano diventano quasi tutti «come» o «quale». Il trucco è guardare COSA viene dopo e COSA risponde l’altro. どう = «come» da solo, per stati, opinioni e situazioni (〜はどうですか, どうしたんですか): si risponde con un aggettivo o un fatto. どうやって = «in che modo, con che mezzo»: si risponde con il procedimento o il mezzo (バスで, 〜て〜て). どんな + nome = «che tipo di…» (どんな人, どんな映画); どういう + nome è lo stesso ma più «che genere di / che cosa significa» (どういう意味ですか). どの + nome = «quale» tra cose che si vedono o si conoscono. どのぐらい (どのくらい) = «quanto»: tempo, quantità, frequenza (30分, 3回). どうして / なぜ = «perché»: si risponde con 〜から / 〜ので. Regola veloce: dopo どんな / どういう / どの ci vuole un NOME; どう e どうやって stanno da soli davanti al verbo o a です.',
+		esempi: [
+			{ jp: '日本[にほん]の 生活[せいかつ]は どうですか。— 楽[たの]しいです。', it: 'Com’è la vita in Giappone? — È divertente.', en: 'How is life in Japan? — It’s fun.', nota: 'どう: opinione / stato, risposta con un aggettivo.' },
+			{ jp: '駅[えき]まで どうやって 行[い]きますか。— バスで 行[い]きます。', it: 'Come vai alla stazione? — In autobus.', en: 'How do you get to the station? — By bus.', nota: 'どうやって: il mezzo o il procedimento.' },
+			{ jp: 'どんな 映画[えいが]が 好[す]きですか。— こわい 映画[えいが]が 好[す]きです。', it: 'Che tipo di film ti piace? — Mi piacciono i film dell’orrore.', en: 'What kind of movies do you like? — I like scary movies.', nota: 'どんな + nome: che tipo di.' },
+			{ jp: 'これは どういう 意味[いみ]ですか。', it: 'Che cosa significa questo?', en: 'What does this mean?', nota: 'どういう + nome: «che genere di», tipico con 意味 (significato).' },
+			{ jp: 'どの かばんが 田中[たなか]さんのですか。— あの 黒[くろ]いのです。', it: 'Quale borsa è di Tanaka? — Quella nera.', en: 'Which bag is Tanaka’s? — That black one.', nota: 'どの + nome: quale, tra cose davanti a te.' },
+			{ jp: '家[いえ]から 会社[かいしゃ]まで どのぐらい かかりますか。— 30分[ぷん]ぐらいです。', it: 'Quanto ci metti da casa all’ufficio? — Circa 30 minuti.', en: 'How long does it take from home to work? — About 30 minutes.', nota: 'どのぐらい: quanto (tempo), risposta con un numero.' },
+			{ jp: 'どうして 遅[おく]れたんですか。— 電車[でんしゃ]が 止[と]まったからです。', it: 'Perché sei arrivato tardi? — Perché il treno si è fermato.', en: 'Why were you late? — Because the train stopped.', nota: 'どうして: perché, risposta con 〜から.' }
+		],
+		quiz: [
+			{ prompt: 'A「駅[えき]まで （ ＿ ） 行[い]きますか。」 B「バスで 行[い]きます。」', choices: ['どうやって', 'どういう', 'どのぐらい', 'どの'], correct: 0, perche_giusta: 'La risposta è un mezzo (バスで): どうやって.', perche_sbagliate: ['どういう vuole un nome dopo (どういう人)', 'どのぐらい chiede «quanto», la risposta sarebbe un numero', 'どの vuole un nome dopo (どの電車)'], traduzione: '«Come vai alla stazione?» «In autobus.»' },
+			{ prompt: '「この 漢字[かんじ]は （ ＿ ） 意味[いみ]ですか。」「『川[かわ]』という 意味[いみ]です。」', choices: ['どういう', 'どうやって', 'どのぐらい', 'どう'], correct: 0, perche_giusta: 'Davanti a un nome (意味) e per chiedere il significato: どういう意味.', perche_sbagliate: ['どうやって sta davanti a un verbo, non a un nome', 'どのぐらい chiede una quantità', 'どう non si mette davanti a un nome (どう意味 non esiste)'], traduzione: '«Che cosa significa questo kanji?» «Significa “fiume”.»' },
+			{ prompt: 'A「家[いえ]から 学校[がっこう]まで （ ＿ ） かかりますか。」 B「30分[ぷん]ぐらいです。」', choices: ['どのぐらい', 'どう', 'どうやって', 'どんな'], correct: 0, perche_giusta: 'Si risponde con un tempo (30分): どのぐらい = quanto.', perche_sbagliate: ['どう chiede com’è, non quanto', 'どうやって chiede il mezzo, non il tempo', 'どんな vuole un nome e chiede il tipo'], traduzione: '«Quanto ci vuole da casa a scuola?» «Circa 30 minuti.»' },
+			{ prompt: 'A「日本[にほん]の 生活[せいかつ]は （ ＿ ） ですか。」 B「とても 楽[たの]しいです。」', choices: ['どう', 'どんな', 'どういう', 'どの'], correct: 0, perche_giusta: 'Opinione / stato, e dopo c’è です (non un nome): どう.', perche_sbagliate: ['どんな vuole un nome dopo (どんな生活)', 'どういう vuole un nome dopo', 'どの vuole un nome dopo'], traduzione: '«Com’è la vita in Giappone?» «Molto divertente.»' },
+			{ prompt: 'A「山田[やまだ]さんは （ ＿ ） 人[ひと]ですか。」 B「明[あか]るくて やさしい 人[ひと]ですよ。」', choices: ['どんな', 'どう', 'どうやって', 'どのぐらい'], correct: 0, perche_giusta: 'Davanti a un nome (人), chiede il tipo: どんな人.', perche_sbagliate: ['どう non va davanti a un nome', 'どうやって chiede il mezzo', 'どのぐらい chiede una quantità'], traduzione: '«Che tipo di persona è Yamada?» «Allegra e gentile.»' },
+			{ prompt: 'A「（ ＿ ） 日本語[にほんご]を 勉強[べんきょう]して いるんですか。」 B「日本[にほん]の アニメが 好[す]きだからです。」', choices: ['どうして', 'どうやって', 'どのぐらい', 'どう'], correct: 0, perche_giusta: 'La risposta ha 〜からです: è un perché → どうして.', perche_sbagliate: ['どうやって chiederebbe il metodo (con un libro, a scuola…)', 'どのぐらい chiederebbe da quanto o quanto spesso', 'どう non chiede il motivo'], traduzione: '«Perché studi giapponese?» «Perché mi piacciono gli anime.»' },
+			{ prompt: 'A「（ ＿ ） かばんが リーさんのですか。」 B「あの 黒[くろ]いのです。」', choices: ['どの', 'どう', 'どうして', 'どのぐらい'], correct: 0, perche_giusta: 'Quale tra le borse che si vedono, e dopo c’è un nome: どの.', perche_sbagliate: ['どう non va davanti a un nome', 'どうして chiede il perché', 'どのぐらい chiede una quantità'], traduzione: '«Quale borsa è di Lee?» «Quella nera.»' },
+			{ prompt: 'A「週[しゅう]に （ ＿ ） 運動[うんどう]しますか。」 B「3回[かい]ぐらいです。」', choices: ['どのぐらい', 'どうやって', 'どう', 'どの'], correct: 0, perche_giusta: 'Frequenza, risposta con un numero (3回): どのぐらい.', perche_sbagliate: ['どうやって chiede il modo', 'どう chiede com’è', 'どの vuole un nome dopo'], traduzione: '«Quante volte a settimana fai sport?» «Circa 3.»' },
+			{ prompt: 'A「この ケーキ、（ ＿ ） 作[つく]ったんですか。」 B「インターネットで 作[つく]り方[かた]を 見[み]て 作[つく]りました。」', choices: ['どうやって', 'どういう', 'どのぐらい', 'どの'], correct: 0, perche_giusta: 'La risposta è il procedimento: どうやって.', perche_sbagliate: ['どういう vuole un nome dopo', 'どのぐらい chiede una quantità', 'どの vuole un nome dopo'], traduzione: '«Come l’hai fatta questa torta?» «Ho guardato la ricetta su internet.»' },
+			{ prompt: 'A「顔色[かおいろ]が 悪[わる]いですね。（ ＿ ） んですか。」 B「ちょっと 頭[あたま]が 痛[いた]くて…。」', choices: ['どうした', 'どうやった', 'どういう', 'どのぐらい'], correct: 0, perche_giusta: 'どうしたんですか = «cosa è successo? cos’hai?»: frase fissa da sapere.', perche_sbagliate: ['どうやった chiederebbe come l’hai fatto', 'どういう vuole un nome dopo', 'どのぐらい chiede una quantità'], traduzione: '«Hai una brutta cera. Cos’hai?» «Ho un po’ di mal di testa…»' }
+		]
 	}
 };
 

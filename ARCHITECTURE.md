@@ -1055,3 +1055,8 @@ volta, evento `renkei-sync`), `syncAutomatica` (layout: all'avvio e a `visibilit
 non rinnova più `updated_at` degli obiettivi invariati (confronto stabile senza date), altrimenti
 l'ultimo dispositivo aperto vinceva anche sulle attivazioni fatte altrove. La lettura locale
 attende le scritture d'avvio (seed): pochi secondi dopo l'apertura.
+
+**Punto caldo 疑問詞** (2026-11-30): `gimon` in EXAM_N4_HOT_POINTS + TRUCCHI (どう / どうやって /
+どういう / どんな / どの / どのぐらい / どうして): spiegazione, 7 esempi, 10 quiz originali. Entra
+da solo nella fonte 🔥 dello Sprint e in /esame/trucco/gimon. Nello Sprint il buco «（ ＿ ）» si
+sostituisce per intero nella frase letta alla risposta.
