@@ -338,14 +338,21 @@
 		if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
 	});
 
-	// Comandi a pressione lunga: in tasca un tocco non deve fare niente.
+	// Comandi protetti: in tasca UN tocco non deve fare niente. Funzionano tenendo
+	// premuto (HOLD_MS) oppure con DUE tocchi: al primo compare «Tocca di nuovo».
 	let holdTimer: ReturnType<typeof setTimeout> | null = null;
 	let holding = $state<string | null>(null);
+	let armato = $state<string | null>(null); // primo tocco dato su questo comando
+	let armTimer: ReturnType<typeof setTimeout> | null = null;
+	let holdFatto = false;
 	function holdStart(id: string, action: () => void): void {
 		holdEnd();
 		holding = id;
+		holdFatto = false;
 		holdTimer = setTimeout(() => {
+			holdFatto = true;
 			holdEnd();
+			disarma();
 			action();
 		}, HOLD_MS);
 	}
@@ -353,6 +360,25 @@
 		if (holdTimer) clearTimeout(holdTimer);
 		holdTimer = null;
 		holding = null;
+	}
+	function disarma(): void {
+		if (armTimer) clearTimeout(armTimer);
+		armTimer = null;
+		armato = null;
+	}
+	// rilascio: se non era una pressione lunga, conta come tocco
+	function rilascio(id: string, action: () => void): void {
+		const breve = holding === id && !holdFatto;
+		holdEnd();
+		if (!breve) return;
+		if (armato === id) {
+			disarma();
+			action();
+		} else {
+			disarma();
+			armato = id;
+			armTimer = setTimeout(disarma, 3000);
+		}
 	}
 	function onKey(e: KeyboardEvent, action: () => void): void {
 		if (e.key === 'Enter' || e.key === ' ') {
@@ -376,14 +402,16 @@
 			{/if}
 		{/if}
 		<div class="hold-row">
-			<button class="hold" class:on={holding === 'pause'}
-				onpointerdown={() => holdStart('pause', togglePause)} onpointerup={holdEnd} onpointerleave={holdEnd} onpointercancel={holdEnd}
-				onkeydown={(e) => onKey(e, togglePause)}>{paused ? '▶️ Riprendi' : '⏸️ Pausa'}</button>
-			<button class="hold" class:on={holding === 'stop'}
-				onpointerdown={() => holdStart('stop', stop)} onpointerup={holdEnd} onpointerleave={holdEnd} onpointercancel={holdEnd}
-				onkeydown={(e) => onKey(e, stop)}>⏹️ Ferma</button>
+			<button class="hold" class:on={holding === 'pause'} class:armato={armato === 'pause'}
+				onpointerdown={() => holdStart('pause', togglePause)} onpointerup={() => rilascio('pause', togglePause)} onpointercancel={holdEnd}
+				oncontextmenu={(e) => e.preventDefault()}
+				onkeydown={(e) => onKey(e, togglePause)}>{armato === 'pause' ? 'Tocca di nuovo' : paused ? '▶️ Riprendi' : '⏸️ Pausa'}</button>
+			<button class="hold" class:on={holding === 'stop'} class:armato={armato === 'stop'}
+				onpointerdown={() => holdStart('stop', stop)} onpointerup={() => rilascio('stop', stop)} onpointercancel={holdEnd}
+				oncontextmenu={(e) => e.preventDefault()}
+				onkeydown={(e) => onKey(e, stop)}>{armato === 'stop' ? 'Tocca di nuovo per fermare' : '⏹️ Ferma'}</button>
 		</div>
-		<p class="hold-hint">Tieni premuto per usare i comandi</p>
+		<p class="hold-hint">Due tocchi, oppure tieni premuto (un tocco solo non fa niente: in tasca è più sicuro)</p>
 	</div>
 {:else}
 	<div class="wrap">
@@ -431,7 +459,7 @@
 						<span>Continua a schermo bloccato<br /><small>Spenta: bloccando lo schermo si mette subito in pausa, e alla riapertura aspetta te.</small></span>
 					</label>
 					<button class="proceed" disabled={loading} onclick={start}>▶️ はじめる</button>
-					<p class="hint small">Riparte da ciò che non hai ancora ascoltato. Con «Continua a schermo bloccato» puoi bloccarlo e usare i comandi audio del telefono o delle cuffie. Se il tuo telefono ferma comunque la voce, tienilo sbloccato: lo schermo resta nero e i comandi si tengono premuti. Non conta come ripasso nei tuoi progressi, perché non c'è una risposta da verificare.</p>
+					<p class="hint small">Riparte da ciò che non hai ancora ascoltato. Con «Continua a schermo bloccato» puoi bloccarlo e usare i comandi audio del telefono o delle cuffie. Se il tuo telefono ferma comunque la voce, tienilo sbloccato: lo schermo resta nero e i comandi si usano con due tocchi o tenendoli premuti. Non conta come ripasso nei tuoi progressi, perché non c'è una risposta da verificare.</p>
 				{:else}
 					<p class="hint warn">Questo browser non ha la sintesi vocale.</p>
 				{/if}
@@ -483,5 +511,9 @@
 	.it { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 	.hold-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; margin-top: 20px; }
 	.hold { padding: 22px 8px; border-radius: 14px; border: 1.5px solid dimgray; background: black; color: gray; font-size: 1rem; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+	.hold { position: relative; overflow: hidden; }
 	.hold.on { border-color: white; color: white; }
+	.hold.on::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: white; transform-origin: left; animation: riempi 0.8s linear forwards; }
+	@keyframes riempi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+	.hold.armato { border-color: orange; color: orange; }
 </style>

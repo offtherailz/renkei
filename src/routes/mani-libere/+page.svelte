@@ -353,6 +353,9 @@
 
 	function stop(): void {
 		running = false;
+		// spegne subito anche il microfono (l'ascolto in corso si chiude col comando «basta»)
+		tapResolve?.('quit');
+		pauseResolve?.('stop');
 		stopSpeaking();
 		releaseWakeLock();
 		scene = 'done';
