@@ -79,7 +79,8 @@ const TRUCCO_MONDAI_PRINCIPALE: Record<string, string> = {
 	youtai: 'bunpo1',
 	setsuzoku: 'bunsho-bunpo',
 	joshi: 'bunpo1',
-	'fukushi-goi': 'bunmyaku'
+	'fukushi-goi': 'bunmyaku',
+	gimon: 'bunpo1'
 };
 
 // Pool interno: tutte le domande curate disponibili, raggruppate per slug 問題.
