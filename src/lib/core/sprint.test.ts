@@ -82,3 +82,22 @@ describe('conto alla rovescia', () => {
 		expect(faseSprint(NaN).titolo).toBe('Imposta la data');
 	});
 });
+
+describe('storie per ricordare', async () => {
+	const { promptStorie } = await import('./sprint');
+	it('prende le più ostinate, salta fissate e punti caldi', () => {
+		const cat = [
+			item('word:a', { label: '片付ける', errori: 1 }),
+			item('word:b', { label: '届ける', errori: 3 }),
+			item('word:c', { label: '食べる', box: 3 }),
+			item('trucco:juju', { label: 'juju', errori: 5 }),
+			item('grammar:g', { label: '〜ようになる', errori: 2 })
+		];
+		const { testo, voci } = promptStorie(cat, 2);
+		expect(voci.map((v) => v.label)).toEqual(['届ける', '〜ようになる']);
+		expect(testo).toContain('- 届ける');
+		expect(testo).toContain('- 〜ようになる (grammatica)');
+		expect(testo).not.toContain('食べる');
+		expect(testo).toContain('Gancio:');
+	});
+});

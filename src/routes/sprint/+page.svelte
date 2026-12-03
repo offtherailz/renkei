@@ -26,6 +26,7 @@
 		turnoDi,
 		unisci,
 		mescolaPerTipo,
+		promptStorie,
 		type SprintItem,
 		type SprintKind
 	} from '$lib/core/sprint';
@@ -122,6 +123,20 @@
 		{ kind: 'mondai', titolo: 'Domande d’esame' }
 	];
 	let nascondiFissate = $state(false);
+
+	// 🤖 Storie per ricordare: richiesta pronta per una chat AI (l'app non ne chiama)
+	let storie = $state<{ testo: string; n: number; copiato: boolean } | null>(null);
+	async function preparaStorie(): Promise<void> {
+		const { testo, voci } = promptStorie(items);
+		let copiato = false;
+		try {
+			await navigator.clipboard.writeText(testo);
+			copiato = true;
+		} catch {
+			/* niente appunti: resta la casella da copiare a mano */
+		}
+		storie = { testo, n: voci.length, copiato };
+	}
 
 	// ── Sessione ──
 	type Scena = 'catalogo' | 'ripasso' | 'fine';
@@ -404,6 +419,18 @@
 					<h2>② Il tuo catalogo ({items.length})</h2>
 					<label class="small"><input type="checkbox" bind:checked={nascondiFissate} /> nascondi le fissate</label>
 				</div>
+				<button class="mini storie-btn" onclick={preparaStorie}>🤖 Storie per ricordare le più ostinate</button>
+				{#if storie}
+					<div class="storie">
+						{#if storie.n === 0}
+							<p>Nessuna voce da usare: servono parole, grammatica o kanji non ancora fissati.</p>
+						{:else}
+							<p>{storie.copiato ? '✅ Richiesta copiata' : 'Copia questa richiesta'} con le tue {storie.n} voci più ostinate. Incollala in una chat AI (o a chi ti ha preparato l’app): ti scrive scenette brevi da ricordare. Poi incolla la scenetta come <strong>🪝 gancio</strong> della parola, dal ripasso o dalla sua scheda.</p>
+							<textarea rows="6" readonly value={storie.testo} onfocus={(e) => (e.currentTarget as HTMLTextAreaElement).select()}></textarea>
+						{/if}
+						<button class="mini" onclick={() => (storie = null)}>Chiudi</button>
+					</div>
+				{/if}
 				{#each GRUPPI as g (g.kind)}
 					{@const xs = items.filter((i) => i.kind === g.kind && (!nascondiFissate || !fissata(i)))}
 					{#if xs.length > 0}
@@ -611,6 +638,9 @@
 	.dots { letter-spacing: 1px; color: var(--success); font-size: 0.8rem; white-space: nowrap; }
 	.x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
 	.loop { justify-self: center; font-size: 0.88rem; color: var(--brand); text-decoration: none; font-weight: 600; }
+	.storie-btn { justify-self: start; }
+	.storie { display: grid; gap: 8px; background: var(--info-bg); color: var(--info-ink); border-radius: 10px; padding: 10px; font-size: 0.86rem; }
+	.storie textarea { width: 100%; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--info-border); background: var(--bg); color: var(--ink); padding: 8px; font-size: 0.8rem; }
 	.togli { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer; }
 	.chip { font-size: 0.78rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 	.q-big { font-size: 1.6rem; font-weight: 700; text-align: center; }
@@ -631,6 +661,7 @@
 	.note-lv { font-size: 0.85rem; background: var(--info-bg); color: var(--info-ink); border-radius: 8px; padding: 6px 10px; }
 	.gancio-box { font-size: 0.88rem; background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 6px 10px; }
 	.gancio-box summary { cursor: pointer; font-weight: 700; }
+	.gancio-box p { white-space: pre-line; }
 	.gancio-chiedi { display: grid; gap: 8px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px; font-size: 0.88rem; }
 	.gancio-chiedi textarea { width: 100%; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--warn-border); background: var(--bg); color: var(--ink); padding: 8px; font-size: 0.95rem; }
 	.row-btn { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

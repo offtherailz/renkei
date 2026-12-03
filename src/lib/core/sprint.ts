@@ -127,3 +127,24 @@ export function faseSprint(giorni: number): { titolo: string; consiglio: string 
 	if (giorni <= 4) return { titolo: 'Consolida', consiglio: 'Tre turni al giorno. Fai anche una simulazione completa in questi giorni, non più tardi.' };
 	return { titolo: 'Costruisci e fissa', consiglio: 'Completa il catalogo con i tuoi errori e fai tre turni brevi al giorno: mattina, pomeriggio, sera.' };
 }
+
+// 🤖 Storie per ricordare: una richiesta pronta da incollare in una chat AI
+// (l'app non chiama servizi esterni). Prende le voci più ostinate: più errori,
+// meno gradini; esclude le fissate. Restituisce anche quante voci ha usato.
+export function promptStorie(catalogo: SprintItem[], max = 8): { testo: string; voci: SprintItem[] } {
+	const voci = catalogo
+		.filter((i) => !fissata(i) && (i.kind === 'word' || i.kind === 'grammar' || i.kind === 'kanji'))
+		.sort((a, b) => b.errori - a.errori || a.box - b.box)
+		.slice(0, max);
+	const elenco = voci.map((i) => `- ${i.label}${i.kind === 'grammar' ? ' (grammatica)' : i.kind === 'kanji' ? ' (kanji)' : ''}`).join('\n');
+	const testo = `Sto preparando il JLPT N4 e queste parole non mi entrano in testa:
+${elenco}
+
+Per ciascuna (o mettendone 2-3 insieme) scrivi una scenetta breve e un po' assurda, da ricordare:
+- un mini-dialogo A/B di 3-5 battute in giapponese di livello N4, con i kanji N4 e la lettura in hiragana tra parentesi sotto ogni battuta;
+- la parola usata in modo naturale, possibilmente con un gioco di suoni o un doppio senso (omofoni, parole simili, come なら «Nara» e なら «se», o しか «cervo» e しか «solo»);
+- sotto ogni battuta, le parole con lettura e significato in italiano, poi la traduzione della battuta;
+- alla fine una riga «Gancio:» in italiano, corta, che leghi suono e significato.
+Niente parole sopra l'N4 oltre a quelle dell'elenco.`;
+	return { testo, voci };
+}
