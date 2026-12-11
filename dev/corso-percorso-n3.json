@@ -590,6 +590,313 @@
     "g-n3-sunawachi",
     "g-n3-to-iu-koto-wa"
    ]
+  },
+  {
+   "id": "L13",
+   "numero": 13,
+   "titolo": "Lezione 13 — Di sicuro, per forza",
+   "descrizione": "Certezza dedotta, certezza ovvia, conferma, impossibilità.",
+   "note": "Quanto sei sicuro? Quattro gradi di certezza.\n\n## Punti nuovi\n- **〜に違いない** — «Dev'essere per forza… / sicuramente»: convinzione forte basata su un ragionamento personale.\n- **〜に決まっている** — Parlato, «è ovvio che… / per forza»: certezza assoluta e soggettiva, spesso con un tono deciso.\n- **確かに** — «Certamente / è vero (che…)»: si conferma un fatto o si dà ragione all'altro, spesso prima di un «però» (確かに〜が、…).\n- **〜はずがない** — «Non è possibile che… / non può essere»: si esclude con sicurezza, in base a un ragionamento.\n\n## Ripassa prima (N4)\n- 〜はず\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "事件",
+    "逮捕",
+    "確実",
+    "当然",
+    "現場",
+    "記録",
+    "証明",
+    "警察",
+    "盗む",
+    "泥棒",
+    "疑う",
+    "正直",
+    "約束",
+    "守る",
+    "無理",
+    "探す",
+    "調べる"
+   ],
+   "kanji": [
+    "捕",
+    "現",
+    "記",
+    "警",
+    "察",
+    "盗",
+    "束",
+    "探"
+   ],
+   "grammatica": [
+    "g-n3-ni-chigai-nai",
+    "g-n3-ni-kimatte-iru",
+    "g-n3-tashika-ni",
+    "g-n3-hazu-ga-nai",
+    "grammar-api-N4-58"
+   ]
+  },
+  {
+   "id": "L14",
+   "numero": 14,
+   "titolo": "Lezione 14 — Forse, chissà",
+   "descrizione": "Ipotesi, supposizioni parlate, domande cortesi, deduzioni.",
+   "note": "Quando non sei sicuro: dalla chiacchiera al testo scritto.\n\n## Punti nuovi\n- **もしかしたら〜かもしれない** — «Forse… / chissà che non…»: possibilità bassa, detta con prudenza.\n- **〜じゃない（か）（推量）** — Parlato, con intonazione che sale: «non sarà che…? / mi sa che…».\n- **〜のでしょうか** — Domanda cortese e un po' esitante: «mi chiedo se… / sarebbe…?».\n- **〜とみえる** — Scritto, «a quanto pare / si direbbe che…»: deduzione da un indizio visibile su qualcuno o qualcosa.\n\n## Ripassa prima (N4)\n- 〜かもしれない\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "予想",
+    "不安",
+    "症状",
+    "腹",
+    "恐らく",
+    "機嫌",
+    "様子",
+    "期待",
+    "心配",
+    "気分",
+    "熱",
+    "空く::すく",
+    "席",
+    "笑う",
+    "偶然",
+    "表情"
+   ],
+   "kanji": [
+    "状",
+    "腹",
+    "恐",
+    "配",
+    "熱",
+    "笑"
+   ],
+   "grammatica": [
+    "g-n3-moshika-shitara",
+    "g-n3-janai",
+    "g-n3-no-deshou-ka",
+    "g-n3-to-mieru",
+    "grammar-api-N4-57"
+   ]
+  },
+  {
+   "id": "L15",
+   "numero": 15,
+   "titolo": "Lezione 15 — Ho sentito che",
+   "descrizione": "Riferire notizie, voci e messaggi.",
+   "note": "Dire cosa hai sentito, e da chi.\n\n## Punti nuovi\n- **〜ということだ（伝聞）** — «Si dice che / pare che…»: riferire un'informazione sentita o letta, in modo neutro e un po' formale.\n- **〜んだって** — Parlato e familiare: «ho sentito che… / dice che…».\n- **〜によると／〜によれば** — «Secondo… (la fonte)»: nome della fonte + によると / によれば, e la frase chiude con un segnale di sentito dire (そうだ, らしい, ということだ).\n- **〜って（引用）** — Parlato, la citazione accorciata: 〜って = 〜と / 〜という / 〜そうだ.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "記事",
+    "情報",
+    "噂",
+    "発表",
+    "料金",
+    "離婚",
+    "引退",
+    "延びる",
+    "延期",
+    "伝言",
+    "番組",
+    "放送",
+    "伝える",
+    "知らせる",
+    "連絡",
+    "中止"
+   ],
+   "kanji": [
+    "婚",
+    "退",
+    "伝",
+    "番",
+    "組",
+    "連"
+   ],
+   "grammatica": [
+    "g-n3-to-iu-koto-da",
+    "g-n3-n-datte",
+    "g-n3-ni-yoru-to",
+    "g-n3-tte-inyou"
+   ]
+  },
+  {
+   "id": "L16",
+   "numero": 16,
+   "titolo": "Lezione 16 — Si dice",
+   "descrizione": "Tipico di, voci vaghe, opinioni comuni, leggende. Chiude l'unità 4.",
+   "note": "Dalle voci di corridoio alle leggende.\n\n## Punti nuovi\n- **〜らしい（典型）** — «Tipico di / degno di…»: nome + らしい = che ha le qualità che ci si aspetta da quel nome (男らしい, 春らしい, 彼らしい).\n- **〜とか（伝聞）** — Parlato, sentito dire vago: «a quanto ho sentito… / mi pare abbiano detto…».\n- **〜と言われている** — Scritto, «si dice che / è opinione comune che…»: un'idea diffusa, una tradizione o un dato generale, senza una fonte precisa.\n- **〜という（伝聞）** — Scritto e narrativo, «si dice / si racconta che…»: forma piana + という a fine frase.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "鬼",
+    "長生き",
+    "健康",
+    "伝統",
+    "願い",
+    "自然",
+    "昔話",
+    "神社",
+    "寺",
+    "島",
+    "森",
+    "習慣",
+    "文化",
+    "世界",
+    "歴史",
+    "真面目"
+   ],
+   "kanji": [
+    "昔",
+    "神",
+    "慣",
+    "化"
+   ],
+   "grammatica": [
+    "g-n3-rashii-tenkei",
+    "g-n3-toka-denbun",
+    "g-n3-to-iwarete-iru",
+    "g-n3-to-iu-denbun"
+   ]
+  },
+  {
+   "id": "L17",
+   "numero": 17,
+   "titolo": "Lezione 17 — E se…?",
+   "descrizione": "Ipotesi, casi estremi, condizione sufficiente, rimpianti.",
+   "note": "Ragionare per ipotesi e dire cosa basterebbe.\n\n## Punti nuovi\n- **〜としたら／〜とすれば／〜とすると** — «Supponiamo che… / se (davvero)…»: ipotesi, anche irreale, da cui si ragiona.\n- **もしも〜たら** — «E se mai… / nel caso che…»: もしも rafforza もし e rende l'ipotesi più improbabile o più seria.\n- **〜さえ〜ば** — «Basta che… / purché…»: una sola condizione è sufficiente.\n- **〜ば〜のに** — Rimpianto o desiderio irrealizzato: «se solo…, (sarebbe)…».\n\n## Ripassa prima (N4)\n- 〜ば\n- 〜たら\n- 〜なら\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "消防",
+    "備える",
+    "当たる",
+    "起こる",
+    "万一",
+    "事実",
+    "想像",
+    "迷う",
+    "安全",
+    "危険",
+    "場合",
+    "社長",
+    "世界",
+    "最後"
+   ],
+   "kanji": [
+    "備",
+    "危",
+    "険"
+   ],
+   "grammatica": [
+    "g-n3-to-shitara",
+    "g-n3-moshimo-tara",
+    "g-n3-sae-ba",
+    "g-n3-ba-noni",
+    "grammar-api-N4-46",
+    "grammar-api-N4-47",
+    "grammar-api-N4-48"
+   ]
+  },
+  {
+   "id": "L18",
+   "numero": 18,
+   "titolo": "Lezione 18 — Anche se",
+   "descrizione": "Per quanto, anche nel caso peggiore, versione parlata.",
+   "note": "Quattro modi di dire che il risultato non cambia.\n\n## Punti nuovi\n- **たとえ〜ても** — «Anche se (per ipotesi)…»: la decisione non cambia nemmeno nel caso estremo.\n- **いくら〜ても** — «Per quanto… / non importa quanto…»: anche ripetendo o aumentando un'azione, il risultato non cambia.\n- **どんなに〜ても** — «Per quanto (sia)… / anche se è molto…»: estremo di grado o di qualità, spesso con aggettivi.\n- **〜たって／〜だって** — Parlato, «anche se…»: versione colloquiale di 〜ても / 〜でも.\n\n## Ripassa prima (N4)\n- 〜ても\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "選手",
+    "優勝",
+    "努力",
+    "留学",
+    "我慢",
+    "目標",
+    "挑戦",
+    "実力",
+    "才能",
+    "冗談",
+    "試合",
+    "続ける",
+    "反対",
+    "頑張る",
+    "失敗",
+    "親"
+   ],
+   "kanji": [
+    "選",
+    "優",
+    "勝",
+    "戦",
+    "才",
+    "能",
+    "続",
+    "失",
+    "敗"
+   ],
+   "grammatica": [
+    "g-n3-tatoe-temo",
+    "g-n3-ikura-temo",
+    "g-n3-donna-ni-temo",
+    "g-n3-tatte",
+    "grammar-api-N4-50"
+   ]
+  },
+  {
+   "id": "L19",
+   "numero": 19,
+   "titolo": "Lezione 19 — Eppure",
+   "descrizione": "Contrasti, critiche, aspettative smentite, ammissioni con riserva.",
+   "note": "Quando i fatti non vanno d'accordo con le aspettative.\n\n## Punti nuovi\n- **〜ながらも** — Scritto, «pur…, / nonostante…»: due fatti in contrasto nello stesso soggetto.\n- **〜くせに** — «Eppure… / pur essendo…» con critica o disprezzo: si rimprovera a qualcuno un comportamento incoerente.\n- **〜にしては** — «Per essere… / considerato che…»: il risultato è diverso da quello che ci si aspetterebbe da quella premessa.\n- **〜ことは〜が** — «Sì… però»: si ammette un fatto ma con riserva.\n\n## Ripassa prima (N4)\n- 〜のに\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "文句",
+    "態度",
+    "知識",
+    "後悔",
+    "参加",
+    "今回",
+    "値段",
+    "残念",
+    "力",
+    "覚える",
+    "外国人",
+    "漢字",
+    "大人",
+    "狭い"
+   ],
+   "kanji": [
+    "識",
+    "参",
+    "値",
+    "段",
+    "残",
+    "念"
+   ],
+   "grammatica": [
+    "g-n3-nagara-mo",
+    "g-n3-kuse-ni",
+    "g-n3-ni-shite-wa",
+    "g-n3-koto-wa-ga",
+    "grammar-api-N4-49"
+   ]
+  },
+  {
+   "id": "L20",
+   "numero": 20,
+   "titolo": "Lezione 20 — Comunque sia",
+   "descrizione": "Ammesso che, per modo di dire, non importa, è inutile. Chiude l'unità 5.",
+   "note": "Accettare, ridimensionare, lasciar correre.\n\n## Punti nuovi\n- **〜にしても** — «Anche ammesso che… / anche nel caso di…»: si accetta una premessa ma la conclusione resta.\n- **〜といっても** — «Anche se dico… (in realtà non è tanto)»: si ridimensiona quanto appena detto.\n- **〜ても構わない** — «Non importa se… / va bene anche…»: permesso o indifferenza, più formale di 〜てもいい.\n- **〜ても仕方がない** — «Non serve a niente… / è inutile…» oppure «è normale che…»: forma て + も仕方がない (anche しょうがない).\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "多少",
+    "運",
+    "後悔",
+    "返事",
+    "品物",
+    "旅館",
+    "連絡",
+    "準備",
+    "仕方",
+    "選ぶ",
+    "比べる",
+    "決める",
+    "運動",
+    "我慢"
+   ],
+   "kanji": [],
+   "grammatica": [
+    "g-n3-ni-shite-mo",
+    "g-n3-to-itte-mo",
+    "g-n3-temo-kamawanai",
+    "g-n3-temo-shikata-ga-nai"
+   ]
   }
  ]
 }
