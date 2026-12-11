@@ -1336,7 +1336,6 @@
     "観光",
     "観光する",
     "求める",
-    "給料",
     "支給",
     "支給する",
     "手術",
@@ -1631,7 +1630,6 @@
     "歓迎",
     "歓迎する",
     "急速",
-    "係",
     "迎え",
     "高速",
     "除く",
@@ -1832,7 +1830,6 @@
     "危険",
     "思い出",
     "お互い",
-    "互い",
     "誤り",
     "困難",
     "処理",
@@ -1999,6 +1996,172 @@
     "g-n3-muki",
     "g-n3-wo-komete",
     "g-n3-to-ieba"
+   ]
+  },
+  {
+   "id": "L33",
+   "numero": 33,
+   "titolo": "Lezione 33 — Fino in fondo, a metà",
+   "descrizione": "Verbi composti: completare, lasciare a metà, entrare, rifare.",
+   "note": "Un secondo verbo attaccato al primo cambia il modo dell'azione.\n\n## Punti nuovi\n- **〜きる／〜きった** — «Fino in fondo / completamente»: radice -ます + きる (食べきる, 使いきる, 走りきる).\n- **〜かける／〜かけの** — «A metà / iniziato e non finito»: radice -ます + かける.\n- **〜込む** — Due sensi: «dentro» (入り込む, 飛び込む, 書き込む) e «a fondo / a lungo» (考え込む, 話し込む, 黙り込む).\n- **〜直す** — «Rifare / fare di nuovo (meglio)»: radice -ます + 直す (書き直す, やり直す, 見直す).\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "給料",
+    "黙る",
+    "最初",
+    "秘密",
+    "住所",
+    "失敗",
+    "疲れる",
+    "偉大",
+    "馬",
+    "馬鹿",
+    "平和",
+    "与える"
+   ],
+   "kanji": [
+    "靴",
+    "馬",
+    "髪",
+    "与",
+    "偉",
+    "君",
+    "吹",
+    "和",
+    "妻"
+   ],
+   "grammatica": [
+    "g-n3-kiru",
+    "g-n3-kakeru",
+    "g-n3-komu",
+    "g-n3-naosu"
+   ]
+  },
+  {
+   "id": "L34",
+   "numero": 34,
+   "titolo": "Lezione 34 — Insieme, fino alla fine",
+   "descrizione": "Verbi composti: reciproco, compiuto, ostinato, lasciato così.",
+   "note": "Altri quattro composti frequenti nel 文脈規定.\n\n## Punti nuovi\n- **〜合う** — «L'un l'altro / insieme»: azione reciproca.\n- **〜上げる** — «Finire, portare a termine»: radice -ます + 上げる (書き上げる, 作り上げる, 育て上げる).\n- **〜通す** — «Fino in fondo, senza mollare»: radice -ます + 通す (やり通す, 歩き通す, 守り通す).\n- **〜っぱなし** — «Lasciato così / di continuo»: radice -ます + っぱなし.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "協力",
+    "作品",
+    "育てる",
+    "守る",
+    "窓",
+    "将来",
+    "小説",
+    "最後",
+    "相手",
+    "互い",
+    "電気",
+    "一日中",
+    "立つ",
+    "完成",
+    "機会",
+    "仲間",
+    "優しい",
+    "親",
+    "豊富"
+   ],
+   "kanji": [
+    "窓",
+    "娘",
+    "富",
+    "徒",
+    "忙",
+    "恥",
+    "権",
+    "歳",
+    "猫"
+   ],
+   "grammatica": [
+    "g-n3-au",
+    "g-n3-ageru",
+    "g-n3-toosu",
+    "g-n3-ppanashi"
+   ]
+  },
+  {
+   "id": "L35",
+   "numero": 35,
+   "titolo": "Lezione 35 — Tendenze e fastidi",
+   "descrizione": "Tende a, un po', non fa che, scomodo da.",
+   "note": "Abitudini e sensazioni che non vorresti.\n\n## Punti nuovi\n- **〜がち** — «Tendere a… (spesso, in negativo)»: radice -ます / nome + がち (忘れがち, 病気がち, 遅れがち).\n- **〜気味** — «Un po'… / con tendenza a…»: un leggero segno di uno stato, spesso fisico (風邪気味, 疲れ気味, 太り気味).\n- **〜てばかりいる** — «Non fare altro che…»: un'azione ripetuta di continuo, con critica.\n- **〜づらい** — «Difficile da… (scomodo, imbarazzante)»: radice -ます + づらい (言いづらい, 読みづらい, 聞きづらい).\n\n## Ripassa prima (N4)\n- 〜やすい／〜にくい\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "食事",
+    "文句",
+    "貸す",
+    "靴",
+    "声",
+    "病気",
+    "風邪",
+    "曇り",
+    "頂上",
+    "道路",
+    "貧しい",
+    "良い"
+   ],
+   "kanji": [
+    "米",
+    "緒",
+    "良",
+    "若",
+    "草",
+    "貧",
+    "路",
+    "雪",
+    "頂"
+   ],
+   "grammatica": [
+    "g-n3-gachi",
+    "g-n3-gimi",
+    "g-n3-te-bakari-iru",
+    "g-n3-zurai",
+    "grammar-api-N4-32"
+   ]
+  },
+  {
+   "id": "L36",
+   "numero": 36,
+   "titolo": "Lezione 36 — Man mano che",
+   "descrizione": "Cambiamenti che vanno insieme o sempre nella stessa direzione. Chiude l'unità 9.",
+   "note": "Descrivere un cambiamento nel tempo.\n\n## Punti nuovi\n- **〜につれて** — «Man mano che…»: un cambiamento ne porta con sé un altro.\n- **〜にしたがって** — Due usi: «man mano che» (come につれて, più scritto) e «seguendo / secondo» (istruzioni, regole: 説明にしたがって).\n- **〜とともに** — Scritto: «insieme a» (家族とともに), «nello stesso momento in cui» e «man mano che» (時代とともに変わる).\n- **〜一方だ** — «Non fa che (aumentare / peggiorare)…»: un cambiamento che va sempre nella stessa direzione, spesso negativa.\n\n## Ripassa prima (N4)\n- 〜ようになる\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "時代",
+    "気温",
+    "人口",
+    "空気",
+    "係",
+    "値段",
+    "物価",
+    "苦しい",
+    "増える",
+    "減る",
+    "変化",
+    "変わる",
+    "上がる",
+    "下がる",
+    "進む",
+    "発展",
+    "便利",
+    "生活",
+    "交通",
+    "社会",
+    "世の中",
+    "経済"
+   ],
+   "kanji": [
+    "幾",
+    "杯",
+    "浮",
+    "船"
+   ],
+   "grammatica": [
+    "g-n3-ni-tsurete",
+    "g-n3-ni-shitagatte",
+    "g-n3-to-tomo-ni",
+    "g-n3-ippou-da",
+    "grammar-api-N4-70"
    ]
   }
  ]
