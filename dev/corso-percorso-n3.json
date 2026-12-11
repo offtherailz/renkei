@@ -245,6 +245,184 @@
     "grammar-api-N4-46",
     "grammar-api-N4-47"
    ]
+  },
+  {
+   "id": "L05",
+   "numero": 5,
+   "titolo": "Lezione 5 — Mentre succede",
+   "descrizione": "Finché, nel bel mezzo, lungo la strada, già che ci sei.",
+   "note": "Quattro modi di dire «durante», ognuno con la sua sfumatura.\n\n## Punti nuovi\n- **〜うちに** — «Finché… / prima che cambi»: si approfitta di uno stato che sta per finire (若いうちに, 熱いうちに, 忘れないうちに).\n- **〜最中に** — «Proprio nel bel mezzo di…»: un'azione viene interrotta da qualcosa di inatteso.\n- **〜途中で／途中に** — «Lungo il tragitto / a metà di…»: verbo dizionario / nome の + 途中で (un fatto che succede lì: 帰る途中で雨が降った) o 途中に (dove si trova qualcosa: 駅へ行く途中にパン屋がある).\n- **〜ついでに** — «Già che ci sei / approfittando di…»: si fa una cosa in più sfruttando l'occasione di un'altra.\n\n## Ripassa prima (N4)\n- 〜ながら\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "通勤",
+    "通学",
+    "停電",
+    "最中",
+    "混雑",
+    "渋滞",
+    "乗客",
+    "郵便",
+    "乗り換える",
+    "途中",
+    "寄る",
+    "届く",
+    "拾う",
+    "忘れ物",
+    "遅れる",
+    "間に合う",
+    "鳴る",
+    "留守",
+    "近所"
+   ],
+   "kanji": [
+    "勤",
+    "雑",
+    "客",
+    "途",
+    "寄",
+    "忘",
+    "鳴",
+    "留",
+    "守"
+   ],
+   "grammatica": [
+    "g-n3-uchi-ni",
+    "g-n3-saichuu-ni",
+    "g-n3-tochuu-de",
+    "g-n3-tsuide-ni",
+    "grammar-api-N4-36"
+   ]
+  },
+  {
+   "id": "L06",
+   "numero": 6,
+   "titolo": "Lezione 6 — Appena e ogni volta",
+   "descrizione": "L'istante, la ripetizione, l'intervallo, il «fresco di». In cucina.",
+   "note": "Quando succede subito, quando succede sempre, ogni quanto succede.\n\n## Punti nuovi\n- **〜たとたん（に）** — «Proprio nell'istante in cui…»: subito dopo succede qualcosa di INATTESO.\n- **〜たびに** — «Ogni volta che…»: verbo dizionario / nome の + たびに.\n- **〜ごとに** — «Ogni… / a ogni…»: intervallo regolare di tempo, spazio o quantità (三日ごとに = ogni tre giorni, 一駅ごとに = a ogni stazione).\n- **〜たて** — «Appena fatto, fresco di…»: radice -ます + たて (焼きたて = appena sfornato, できたて = appena fatto, 入ったばかり ≈ 入りたて).\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "香り",
+    "材料",
+    "新鮮",
+    "冷める",
+    "温める",
+    "混ぜる",
+    "炊く",
+    "煮る",
+    "栄養",
+    "皿",
+    "鍋",
+    "腐る",
+    "食品",
+    "濃い",
+    "揚げる",
+    "焼く",
+    "匂い",
+    "味",
+    "包む",
+    "苦い"
+   ],
+   "kanji": [
+    "冷",
+    "苦"
+   ],
+   "grammatica": [
+    "g-n3-ta-totan",
+    "g-n3-tabi-ni",
+    "g-n3-goto-ni",
+    "g-n3-tate"
+   ]
+  },
+  {
+   "id": "L07",
+   "numero": 7,
+   "titolo": "Lezione 7 — Prima questo, poi quello",
+   "descrizione": "Solo dopo, dopo aver valutato, non prima di, dopo tanto tempo.",
+   "note": "L'ordine delle cose: cosa viene prima, cosa si capisce solo dopo.\n\n## Punti nuovi\n- **〜てはじめて** — «Solo dopo aver… (ho capito / mi sono accorto)»: prima non lo sapevi, l'esperienza te l'ha fatto capire.\n- **〜上で** — Stile scritto.\n- **〜てからでないと** — «Se prima non…, non (si può)»: A è condizione necessaria per B.\n- **〜ぶりに／〜ぶり** — «Dopo (tanto tempo)…»: durata + ぶりに, per qualcosa che si rifà dopo un lungo intervallo (三年ぶりに = per la prima volta dopo tre anni).\n\n## Ripassa prima (N4)\n- あとで\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "決定",
+    "判断",
+    "検討",
+    "面接",
+    "契約",
+    "支払う",
+    "条件",
+    "結論",
+    "理解",
+    "納得",
+    "確かめる",
+    "内容",
+    "署名",
+    "変更",
+    "延期",
+    "完成",
+    "経験",
+    "返事"
+   ],
+   "kanji": [
+    "定",
+    "判",
+    "検",
+    "面",
+    "約",
+    "支",
+    "払",
+    "件",
+    "論",
+    "得",
+    "内",
+    "容",
+    "変",
+    "更",
+    "完",
+    "経",
+    "返"
+   ],
+   "grammatica": [
+    "g-n3-te-hajimete",
+    "g-n3-ue-de",
+    "g-n3-te-kara-de-nai-to",
+    "g-n3-buri-ni",
+    "grammar-api-N4-33"
+   ]
+  },
+  {
+   "id": "L08",
+   "numero": 8,
+   "titolo": "Lezione 8 — Periodi, avvisi e svolte",
+   "descrizione": "Da… a…, in occasione di, e invece, a proposito. Chiude l'unità 2.",
+   "note": "La lingua di meteo, avvisi e annunci, più due connettivi da non confondere.\n\n## Punti nuovi\n- **〜から〜にかけて** — «Da… fino a… (circa)»: un intervallo di tempo o di spazio dai confini sfumati, dove qualcosa si estende (夜から朝にかけて雨が降る).\n- **〜際（に）** — Formale.\n- **ところが** — Connettivo, «e invece / però (contro le aspettative)»: il risultato è diverso da quello previsto, ed è un fatto (non un'opinione).\n- **ところで** — Connettivo, «a proposito / cambiando discorso»: introduce un argomento nuovo.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "気温",
+    "梅雨::ばいう",
+    "地域",
+    "地方",
+    "天候",
+    "湿度",
+    "気候",
+    "雷",
+    "嵐",
+    "被害",
+    "影響",
+    "予想",
+    "年末",
+    "話題",
+    "地震",
+    "台風",
+    "案内",
+    "放送",
+    "季節"
+   ],
+   "kanji": [
+    "候",
+    "害",
+    "末",
+    "放"
+   ],
+   "grammatica": [
+    "g-n3-kara-ni-kakete",
+    "g-n3-sai-ni",
+    "g-n3-tokoro-ga",
+    "g-n3-tokoro-de"
+   ]
   }
  ]
 }
