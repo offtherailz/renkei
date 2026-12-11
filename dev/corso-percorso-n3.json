@@ -150,7 +150,6 @@
     "覚悟する",
     "感じ",
     "感謝する",
-    "感情",
     "感心",
     "感心する",
     "感想",
@@ -159,7 +158,8 @@
     "議員",
     "議会",
     "議長",
-    "議論"
+    "議論",
+    "議論する"
    ],
    "kanji": [
     "表",
@@ -481,7 +481,6 @@
     "返事",
     "完了",
     "完了する",
-    "議論する",
     "繰り返す",
     "経つ",
     "経る",
@@ -500,7 +499,8 @@
     "支払",
     "場面",
     "審判",
-    "審判する"
+    "審判する",
+    "神経"
    ],
    "kanji": [
     "判",
@@ -1014,7 +1014,6 @@
     "連絡",
     "中止",
     "過ごす",
-    "過去",
     "過程",
     "快適",
     "吸収",
@@ -1036,7 +1035,8 @@
     "組織",
     "組織する",
     "通り過ぎる",
-    "通過"
+    "通過",
+    "通過する"
    ],
    "kanji": [
     "番",
@@ -1088,9 +1088,7 @@
     "慣行",
     "視点",
     "常に",
-    "常識",
     "神",
-    "神経",
     "数::すう",
     "数::かず",
     "数字",
@@ -1102,7 +1100,9 @@
     "要点",
     "流す",
     "流れ",
-    "流れる"
+    "流れる",
+    "流行",
+    "流行する"
    ],
    "kanji": [
     "昔",
@@ -2162,6 +2162,131 @@
     "g-n3-to-tomo-ni",
     "g-n3-ippou-da",
     "grammar-api-N4-70"
+   ]
+  },
+  {
+   "id": "L37",
+   "numero": 37,
+   "titolo": "Lezione 37 — Ecco perché",
+   "descrizione": "わけ in tre sensi e もの: conclusioni, correzioni, esclusioni, nostalgia.",
+   "note": "I nomi formali che danno il tono a tutta la frase.\n\n## Punti nuovi\n- **〜わけだ** — «Ecco perché / per forza / quindi…»: conclusione logica da un fatto appena saputo.\n- **〜わけではない** — «Non è che… / non significa che…»: si corregge un'idea troppo assoluta.\n- **〜わけがない** — «Non è possibile che… / figurati se…»: si esclude con forza, spesso con emozione.\n- **〜ものだ／〜たものだ** — Due usi: «è normale / è nella natura delle cose» (forma dizionario + ものだ: 人は変わるものだ) e «una volta facevo spesso…» con nostalgia (forma た + ものだ: よく遊んだものだ).\n\n## Ripassa prima (N4)\n- 〜はず\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "理由",
+    "必ずしも",
+    "約束",
+    "誕生日",
+    "公園",
+    "気持ち",
+    "変わる",
+    "昔",
+    "思い出",
+    "過去",
+    "子供",
+    "習慣",
+    "普通",
+    "当然",
+    "常識"
+   ],
+   "kanji": [],
+   "grammatica": [
+    "g-n3-wake-da",
+    "g-n3-wake-dewa-nai",
+    "g-n3-wake-ga-nai",
+    "g-n3-mono-da",
+    "grammar-api-N4-58"
+   ]
+  },
+  {
+   "id": "L38",
+   "numero": 38,
+   "titolo": "Lezione 38 — Proprio, perfino",
+   "descrizione": "Enfasi: こそ, さえ, まで, non solo… ma anche.",
+   "note": "Mettere in risalto una parola.\n\n## Punti nuovi\n- **〜こそ** — «Proprio / è proprio… che»: enfasi forte su un elemento, contrapposto agli altri.\n- **〜さえ** — «Perfino / neanche»: caso estremo che stupisce.\n- **〜まで（も）** — «Perfino (fino a…)»: si arriva a un caso che non ci si aspettava, in aggiunta agli altri.\n- **〜ばかりでなく／〜だけでなく** — «Non solo… ma anche…»: A + ばかりでなく / だけでなく + B も.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "今度",
+    "親友",
+    "信じる",
+    "近所",
+    "祝う",
+    "雷",
+    "踊る",
+    "人気",
+    "大人",
+    "自然",
+    "特に",
+    "実は",
+    "驚く",
+    "意外",
+    "期待",
+    "以外"
+   ],
+   "kanji": [],
+   "grammatica": [
+    "g-n3-koso",
+    "g-n3-sae",
+    "g-n3-made-mo",
+    "g-n3-bakari-de-naku"
+   ]
+  },
+  {
+   "id": "L39",
+   "numero": 39,
+   "titolo": "Lezione 39 — Non resisto",
+   "descrizione": "Impulsi, sensazioni fortissime, rifiuti decisi.",
+   "note": "Le emozioni forti del parlato.\n\n## Punti nuovi\n- **〜ずにはいられない** — «Non posso fare a meno di…»: un impulso che non si riesce a trattenere.\n- **〜てしょうがない／〜てしかたがない** — «Da morire / non riesco a smettere di…»: sentimento o sensazione fortissimi.\n- **〜てたまらない** — «Insopportabilmente / non ne posso più»: come 〜てしょうがない, con una sensazione fisica o emotiva quasi insopportabile.\n- **〜ものか／〜もんか** — Parlato, «figurati se… / mai e poi mai!»: negazione forte con emozione.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "我慢",
+    "眠い",
+    "心配",
+    "笑う",
+    "泣く",
+    "痛い",
+    "暑い",
+    "故障",
+    "会う",
+    "感情",
+    "怒る",
+    "悲しい",
+    "寂しい",
+    "気分"
+   ],
+   "kanji": [],
+   "grammatica": [
+    "g-n3-zuni-wa-irarenai",
+    "g-n3-te-shou-ga-nai",
+    "g-n3-te-tamaranai",
+    "g-n3-mono-ka"
+   ]
+  },
+  {
+   "id": "L40",
+   "numero": 40,
+   "titolo": "Lezione 40 — Il testo scritto",
+   "descrizione": "A parte, per non parlare di, 〜的, pieno di. Chiude il percorso.",
+   "note": "Le ultime espressioni dei testi del 読解.\n\n## Punti nuovi\n- **〜は別として** — «A parte… / lasciando da parte…»: si esclude un elemento dal discorso.\n- **〜はもちろん** — «Non solo…, ma anche / per non parlare di…»: A è ovvio, e si aggiunge B.\n- **〜的** — Suffisso che fa di un nome (spesso sino-giapponese) un aggettivo in な o un avverbio in に: 経済的 (economico), 積極的に (attivamente), 国際的な (internazionale).\n- **〜だらけ** — «Pieno di / coperto di (qualcosa di sgradevole)»: nome + だらけ (間違いだらけ, ほこりだらけ, 傷だらけ).\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "経済",
+    "国際",
+    "雰囲気",
+    "週末",
+    "冗談",
+    "間違い",
+    "汚れる",
+    "質問",
+    "文章",
+    "内容",
+    "意見",
+    "主張",
+    "結論",
+    "説明",
+    "資料"
+   ],
+   "kanji": [],
+   "grammatica": [
+    "g-n3-wa-betsu-to-shite",
+    "g-n3-wa-mochiron",
+    "g-n3-teki",
+    "g-n3-darake"
    ]
   }
  ]
