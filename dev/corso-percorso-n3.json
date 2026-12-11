@@ -423,6 +423,173 @@
     "g-n3-tokoro-ga",
     "g-n3-tokoro-de"
    ]
+  },
+  {
+   "id": "L09",
+   "numero": 9,
+   "titolo": "Lezione 9 — Grazie a, per colpa di",
+   "descrizione": "Merito, colpa, causa probabile, causa negli avvisi.",
+   "note": "Di chi è il merito, di chi la colpa, e come lo dicono gli annunci.\n\n## Punti nuovi\n- **〜おかげで** — «Grazie a…»: causa di un risultato BUONO, con gratitudine.\n- **〜せいで** — «Per colpa di…»: causa di un risultato CATTIVO, con un tono di accusa.\n- **〜せいか** — «Forse per via di…»: causa probabile ma non sicura di uno stato, spesso negativo.\n- **〜ため（に）（原因）** — Stile scritto e annunci.\n\n## Ripassa prima (N4)\n- 〜ために\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "被害",
+    "感謝",
+    "迷惑",
+    "文句",
+    "責める",
+    "苦労",
+    "助かる",
+    "合格",
+    "天候",
+    "欠席",
+    "遅れ",
+    "事故",
+    "故障",
+    "中止",
+    "寝坊",
+    "原因",
+    "治る",
+    "工事"
+   ],
+   "kanji": [
+    "労",
+    "助",
+    "寝",
+    "原",
+    "因"
+   ],
+   "grammatica": [
+    "g-n3-okage-de",
+    "g-n3-sei-de",
+    "g-n3-sei-ka",
+    "g-n3-tame-genin",
+    "grammar-api-N4-68"
+   ]
+  },
+  {
+   "id": "L10",
+   "numero": 10,
+   "titolo": "Lezione 10 — Il perché",
+   "descrizione": "Spiegare, giustificarsi, mettere in risalto la causa.",
+   "note": "Quattro modi di dare una ragione, dal più scritto al più parlato.\n\n## Punti nuovi\n- **なぜなら〜からだ** — Scritto, «perché…»: prima si dice il fatto, poi la ragione in una frase nuova che comincia con なぜなら e finisce con 〜からだ / 〜ためだ.\n- **というのは〜からだ** — Parlato e scritto, «il fatto è che… / perché…»: spiega la ragione di quanto detto prima.\n- **〜ものだから／〜もので** — Parlato, per giustificarsi: «è che… / siccome…».\n- **〜のは〜からだ** — Mettere in risalto la causa: «Se A, è perché B».\n\n## Ripassa prima (N4)\n- 〜ので\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "慌てる",
+    "渋滞",
+    "理由",
+    "入院",
+    "反対",
+    "計画",
+    "運動",
+    "引っ越す",
+    "説明",
+    "謝る",
+    "都合",
+    "用事",
+    "店長",
+    "急ぐ"
+   ],
+   "kanji": [
+    "由",
+    "反",
+    "対",
+    "越"
+   ],
+   "grammatica": [
+    "g-n3-nazenara",
+    "g-n3-to-iu-no-wa",
+    "g-n3-mono-dakara",
+    "g-n3-no-wa-kara-da",
+    "grammar-api-N4-5"
+   ]
+  },
+  {
+   "id": "L11",
+   "numero": 11,
+   "titolo": "Lezione 11 — Dalla causa all'effetto",
+   "descrizione": "La lingua di notizie, studi e statistiche.",
+   "note": "Come i testi scritti collegano un fatto alla sua conseguenza.\n\n## Punti nuovi\n- **〜によって／〜による（原因）** — Scritto, «a causa di / per effetto di…»: nome + によって (davanti a un verbo) o による (davanti a un nome: 地震による被害).\n- **〜結果** — «Come risultato di… / dopo aver…»: verbo た / nome の + 結果, seguito da ciò che ne è venuto fuori.\n- **〜ことから** — Scritto, «dal fatto che… / visto che…»: un indizio o un'origine da cui si deduce qualcosa, o da cui viene un nome.\n- **そのため（に）** — Connettivo scritto, «per questo / di conseguenza»: la frase prima è la causa, quella dopo il risultato.\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "調査",
+    "検査",
+    "発見",
+    "減少",
+    "増加",
+    "減らす",
+    "傾向",
+    "消費",
+    "結果",
+    "倒れる",
+    "火事",
+    "増える",
+    "減る",
+    "割合",
+    "生産",
+    "輸入",
+    "輸出",
+    "研究",
+    "人口",
+    "社会"
+   ],
+   "kanji": [
+    "調",
+    "増",
+    "加",
+    "向",
+    "消",
+    "費",
+    "倒",
+    "割"
+   ],
+   "grammatica": [
+    "g-n3-ni-yotte-genin",
+    "g-n3-kekka",
+    "g-n3-koto-kara",
+    "g-n3-sono-tame-ni"
+   ]
+  },
+  {
+   "id": "L12",
+   "numero": 12,
+   "titolo": "Lezione 12 — Tirare le somme",
+   "descrizione": "Alla fine, cioè, ossia, quindi. Chiude l'unità 3.",
+   "note": "Riformulare, riassumere, trarre la conclusione.\n\n## Punti nuovi\n- **結局** — «Alla fine / in fin dei conti»: dopo vari tentativi o discussioni, il risultato finale (spesso diverso da quanto voluto).\n- **つまり** — «Cioè / in altre parole / insomma»: riformula o riassume quanto detto.\n- **すなわち** — Molto scritto, «ossia / vale a dire»: introduce una definizione precisa o un'equivalenza.\n- **ということは** — «Questo vuol dire che…?»: si trae una conclusione da quanto appena sentito, spesso come domanda di conferma (ということは、〜ということ？).\n\n## Come si studia\n1. Leggi le schede dei punti nuovi e ascolta gli esempi.\n2. Fai il quiz della lezione: parole, kanji e grammatica.\n3. Lezione completata → si apre la prossima.",
+   "parole": [
+    "首都",
+    "例",
+    "要するに",
+    "違い",
+    "区別",
+    "種類",
+    "全体",
+    "部分",
+    "合計",
+    "平均",
+    "単位",
+    "表す",
+    "示す",
+    "指す",
+    "含む",
+    "従兄弟",
+    "結局"
+   ],
+   "kanji": [
+    "例",
+    "要",
+    "種",
+    "全",
+    "部",
+    "平",
+    "単",
+    "位",
+    "示",
+    "指",
+    "局"
+   ],
+   "grammatica": [
+    "g-n3-kekkyoku",
+    "g-n3-tsumari",
+    "g-n3-sunawachi",
+    "g-n3-to-iu-koto-wa"
+   ]
   }
  ]
 }
